@@ -90,7 +90,7 @@ main,header.nav,footer{position:relative;z-index:2}
 .eyebrow{font:500 13px var(--mono);color:var(--cy);display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--cy)}
 h1{font:700 clamp(44px,7vw,92px)/.95 var(--disp);letter-spacing:-.035em}
-h1 .grad{background:linear-gradient(100deg,var(--cy) 0%,var(--bl) 45%,var(--vi) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+h1 .grad{background:linear-gradient(100deg,var(--cy) 0%,var(--bl) 45%,var(--vi) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;background-size:200% 100%;animation:shine 6s linear infinite;display:inline-block;padding-bottom:.08em}
 @keyframes shine{to{background-position:-200% 0}}
 .typer{font:500 clamp(16px,2vw,20px) var(--mono);color:var(--txt);margin:26px 0 18px;min-height:1.6em}
 .typer .pfx{color:var(--gr)} .typer .caret{display:inline-block;width:10px;height:1.1em;background:var(--cy);vertical-align:-3px;margin-left:2px;animation:pulse 1s steps(1) infinite}
@@ -631,6 +631,7 @@ function splitEl(el,keepIn){
       n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
         const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);w.appendChild(s);f.appendChild(w)});
       n.replaceWith(f)}
+    else if(n.classList&&n.classList.contains('grad')){const w=document.createElement('span');w.className='w';n.style.setProperty('--i',i++);n.replaceWith(w);w.appendChild(n)}
     else [...n.childNodes].forEach(walk)};
   [...el.childNodes].forEach(walk);
   if(keepIn)el.classList.add('in');
