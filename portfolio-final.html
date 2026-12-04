@@ -78,7 +78,7 @@ main,header.nav,footer{position:relative;z-index:2}
 .nav ul a:hover,.nav ul a.on{color:var(--cy);background:rgba(34,230,255,.07)}
 .nav-r{display:flex;gap:8px;align-items:center}
 .lang{font:600 12px var(--mono);border:1px solid var(--line);background:none;color:var(--txt);border-radius:8px;padding:8px 10px;cursor:pointer}
-.lang span{opacity:.4} .lang span.on{opacity:1;color:var(--cy)}
+.lang{white-space:nowrap}.lang span{opacity:.4}.lang span+span::before{content:" / ";opacity:.5} .lang span.on{opacity:1;color:var(--cy)}
 .status{font:500 12px var(--mono);display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(61,255,154,.08);color:var(--gr);border:1px solid rgba(61,255,154,.25)}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.3}}
@@ -263,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* progress */
 #prog{position:fixed;top:0;left:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--cy),var(--vi));width:0}
 
-@media (max-width:700px){.scan{display:none}.glow{filter:blur(60px);opacity:.25}#net{opacity:.35}.nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,13,21,.92)}}
+@media (max-width:700px){.lang span:not(.on){display:none}.lang span.on::before{content:"🌐 "}.logo{font-size:14px}.scan{display:none}.glow{filter:blur(60px);opacity:.25}#net{opacity:.35}.nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,13,21,.92)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.split .w>span{opacity:1;transform:none}
@@ -290,7 +290,7 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
     <li><a href="#credentials" data-en="Credentials" data-de="Abschlüsse" data-ru="Образование" data-fr="Diplômes">Credentials</a></li>
   </ul>
   <div class="nav-r">
-    <button class="lang" id="lang" aria-label="Switch language"><span class="on" data-l="en">EN</span> / <span data-l="fr">FR</span> / <span data-l="de">DE</span> / <span data-l="ru">RU</span></button>
+    <button class="lang" id="lang" aria-label="Switch language"><span class="on" data-l="en">EN</span><span data-l="fr">FR</span><span data-l="de">DE</span><span data-l="ru">RU</span></button>
     <a href="#contact" class="status"><i></i><span class="t" data-en="Open to roles" data-de="Offen für Stellen" data-ru="Открыт к предложениям" data-fr="Disponible">Open to roles</span></a>
   </div>
 </header>
