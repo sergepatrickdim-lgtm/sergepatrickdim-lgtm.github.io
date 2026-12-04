@@ -64,7 +64,8 @@ main,header.nav,footer{position:relative;z-index:2}
 .cur{width:34px;height:34px;border:1px solid rgba(34,230,255,.55);transition:width .25s,height .25s,background .25s,border-color .25s}
 .cur.hot{width:58px;height:58px;background:rgba(34,230,255,.08);border-color:var(--cy)}
 .cur-dot{width:5px;height:5px;background:var(--cy)}
-@media (hover:none){.cur,.cur-dot{display:none}}
+@media (hover:none){.cur,.cur-dot{display:none}.pf{animation:pfloat 6s ease-in-out infinite}}
+@keyframes pfloat{50%{transform:translateY(-10px) rotate(-.6deg)}}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,94vw);z-index:50;
@@ -264,11 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #prog{position:fixed;top:0;left:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--cy),var(--vi));width:0}
 
 @media (max-width:700px){.lang span:not(.on){display:none}.lang span.on::before{content:"🌐 "}.logo{font-size:14px}.scan{display:none}.glow{filter:blur(60px);opacity:.25}#net{opacity:.35}.nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,13,21,.92)}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.split .w>span{opacity:1;transform:none}
-  #net{display:none}
-}
+@media (prefers-reduced-motion:reduce){.grid-bg,.glow{animation:none}}
 </style>
 <script>document.documentElement.classList.add('js');
 /* failsafe: if anything blocks the scripts, show the whole page after 4 s */
@@ -590,7 +587,7 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
 
 <script>
 (()=>{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=false; /* animations kept on all devices (light versions on phones) */
 let LANG='en';
 try{const s=localStorage.getItem('lang');const nl=(navigator.language||'');if(s)LANG=s;else if(nl.startsWith('fr'))LANG='fr';else if(nl.startsWith('de'))LANG='de';else if(nl.startsWith('ru')||nl.startsWith('uk'))LANG='ru'}catch(e){}
 
