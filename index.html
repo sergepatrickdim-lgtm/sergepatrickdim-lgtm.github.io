@@ -258,6 +258,20 @@ h2{font:700 clamp(34px,4.6vw,58px)/1.02 var(--disp);letter-spacing:-.03em}
 .lg small{display:block;font:11px var(--mono);color:var(--dim)}
 @media (max-width:900px){.cr{grid-template-columns:1fr}}
 
+.gal-hd{margin:64px 0 22px}.gal-t{font:700 clamp(26px,3vw,36px) var(--disp)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gc{position:relative;border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:0}
+.gimg{display:block;width:100%;aspect-ratio:4/3;background:#fff;border:0;padding:0;cursor:zoom-in;overflow:hidden}
+.gimg img{width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .6s var(--ease)}
+.gc:hover .gimg img{transform:scale(1.05)}
+.gc figcaption{padding:12px 14px 14px;font-size:13.5px}
+.gc figcaption b{display:block;font-weight:600;line-height:1.3}
+.gc figcaption span{display:block;font:11.5px var(--mono);color:var(--dim);margin-top:4px}
+.gv{display:inline-block;margin-top:8px;font:600 12px var(--mono);color:var(--cy)}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(3,6,10,.92);display:none;place-items:center;padding:4vw;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-x{position:absolute;top:16px;right:20px;font-size:34px;color:#fff;background:none;border:0;cursor:pointer}
+@media (max-width:1000px){.gal{grid-template-columns:repeat(2,1fr)}}
 /* ---------- contact ---------- */
 .contact{padding:140px 0 100px;text-align:center}
 .contact h2{font-size:clamp(38px,6vw,78px);max-width:16ch;margin:0 auto}
@@ -316,7 +330,7 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
       <div class="stats rv" style="--d:.4s">
         <div class="stat"><b data-count="20" data-suf="+">0</b><span data-en="solar sites secured" data-de="Solaranlagen abgesichert" data-ru="солнечных объектов защищено" data-fr="sites solaires sécurisés">solar sites secured</span></div>
         <div class="stat"><b data-count="5">0</b><span data-en="products shipped" data-de="Produkte live" data-ru="продуктов запущено" data-fr="produits livrés">products shipped</span></div>
-        <div class="stat"><b data-count="7">0</b><span data-en="certifications" data-de="Zertifikate" data-ru="сертификатов" data-fr="certifications">certifications</span></div>
+        <div class="stat"><b data-count="8">0</b><span data-en="certifications" data-de="Zertifikate" data-ru="сертификатов" data-fr="certifications">certifications</span></div>
         <div class="stat"><b data-count="7">0</b><span data-en="languages" data-de="Sprachen" data-ru="языков" data-fr="langues">languages</span></div>
       </div>
     </div>
@@ -554,6 +568,7 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
   </div>
   <div class="cr">
     <div class="crb gl rv"><h4 data-en="Security certifications" data-de="Security-Zertifikate" data-ru="Сертификаты по безопасности" data-fr="Certifications sécurité">Security certifications</h4>
+      <div class="ce"><span>Mercor — Introduction to Agents</span><span>Sep 2026</span></div>
       <div class="ce"><span>CompTIA Network+ (N10-009)</span><span>Aug 2026</span></div>
       <div class="ce"><span>Certified SOC Analyst — AZAV, 3,000 h</span><span>MSIT Berlin · 2026</span></div>
       <div class="ce"><span>Certified DevSecOps Engineer</span><span>Webeet.io · 2026</span></div>
@@ -565,7 +580,7 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
     <div class="crb gl rv" style="--d:.1s"><h4 data-en="International law &amp; relations" data-de="Völkerrecht &amp; internationale Beziehungen" data-ru="Международное право и отношения" data-fr="Droit et relations internationales">International law &amp; relations</h4>
       <div class="ce"><span data-en="PhD candidate (3rd year), International Law" data-de="Doktorand (3. Jahr), Völkerrecht" data-ru="Аспирант (3-й год), международное право" data-fr="Doctorant (3e année), droit international">PhD candidate (3rd year), International Law</span><span data-en="on hold since 2022" data-de="pausiert seit 2022" data-ru="приостановлено с 2022" data-fr="suspendu depuis 2022">on hold since 2022</span></div>
       <div class="ce"><span data-en="LL.M. with Honours — recognised H+ in Germany" data-de="LL.M. mit Auszeichnung — in Deutschland als H+ anerkannt" data-ru="Магистр права (LL.M.) с отличием — признан в Германии как H+" data-fr="Master LL.M. avec mention, reconnu H+ en Allemagne">LL.M. with Honours — recognised H+ in Germany</span><span>2017 — 2019</span></div>
-      <div class="ce"><span data-en="LL.B., International Law" data-de="LL.B., Völkerrecht" data-ru="Бакалавр, международное право" data-fr="Bachelor (LL.B.), droit international">LL.B., International Law</span><span>2013 — 2016</span></div>
+      <div class="ce"><span data-en="LL.B., International Law" data-de="LL.B., Völkerrecht" data-ru="Бакалавр, международное право" data-fr="Bachelor (LL.B.), droit international">LL.B., International Law</span><span>2013 — 2017</span></div>
       <p style="color:var(--dim);font:12px var(--mono);margin-top:10px">National Aviation University "Kyiv Aviation Institute"</p>
       <p style="margin-top:16px;font:600 12px var(--mono);color:var(--cy)" data-en="FOCUS AREAS" data-de="SCHWERPUNKTE" data-ru="СПЕЦИАЛИЗАЦИЯ" data-fr="DOMAINES DE SPÉCIALITÉ">FOCUS AREAS</p>
       <div class="tags" style="margin-top:10px"><span class="tag" data-en="International humanitarian law" data-de="Humanitäres Völkerrecht" data-ru="Международное гуманитарное право" data-fr="Droit international humanitaire">International humanitarian law</span><span class="tag" data-en="Transnational organised crime" data-de="Grenzüberschreitende organisierte Kriminalität" data-ru="Транснациональная организованная преступность" data-fr="Criminalité transnationale organisée">Transnational organised crime</span><span class="tag" data-en="Human trafficking" data-de="Menschenhandel" data-ru="Торговля людьми" data-fr="Traite des êtres humains">Human trafficking</span><span class="tag" data-en="International business" data-de="Internationales Business" data-fr="Business international" data-ru="Международный бизнес">International business</span><span class="tag" data-en="International relations" data-de="Internationale Beziehungen" data-ru="Международные отношения" data-fr="Relations internationales">International relations</span><span class="tag" data-en="International courts" data-de="Internationale Gerichte" data-ru="Международные суды" data-fr="Juridictions internationales">International courts</span></div>
@@ -579,6 +594,19 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
         <div class="lg">Dioula<small data-en="spoken" data-de="gesprochen" data-ru="разговорный" data-fr="parlé">spoken</small></div>
       </div>
     </div>
+  </div>
+
+  <div class="gal-hd rv"><p class="sec-k" data-en="// proof on file" data-fr="// les preuves" data-de="// Nachweise" data-ru="// подтверждения">// proof on file</p>
+  <h3 class="gal-t" data-en="Certificates &amp; diplomas" data-fr="Certificats et diplômes" data-de="Zertifikate &amp; Diplome" data-ru="Сертификаты и дипломы">Certificates &amp; diplomas</h3></div>
+  <div class="gal">
+<figure class="gc gl rv"><button class="gimg" data-full="certs/msit-soc-analyst.webp" aria-label="Open Certified SOC Analyst — MSIT Berlin"><img src="certs/msit-soc-analyst.webp" alt="Certified SOC Analyst — MSIT Berlin" loading="lazy"></button><figcaption><b>Certified SOC Analyst — MSIT Berlin</b><span>3,000 h · AZAV · Mar 2026</span></figcaption></figure>
+<figure class="gc gl rv"><button class="gimg" data-full="certs/comptia-security.webp" aria-label="Open CompTIA Security+ (SY0-701)"><img src="certs/comptia-security.webp" alt="CompTIA Security+ (SY0-701)" loading="lazy"></button><figcaption><b>CompTIA Security+ (SY0-701)</b><span>Jan 2026</span><a class="gv" href="https://verify.comptia.org" target="_blank" rel="noopener" data-en="Verify ↗" data-fr="Vérifier ↗" data-de="Prüfen ↗" data-ru="Проверить ↗">Verify ↗</a></figcaption></figure>
+<figure class="gc gl rv"><button class="gimg" data-full="certs/comptia-network.webp" aria-label="Open CompTIA Network+ (N10-009)"><img src="certs/comptia-network.webp" alt="CompTIA Network+ (N10-009)" loading="lazy"></button><figcaption><b>CompTIA Network+ (N10-009)</b><span>Aug 2026</span><a class="gv" href="https://verify.comptia.org" target="_blank" rel="noopener" data-en="Verify ↗" data-fr="Vérifier ↗" data-de="Prüfen ↗" data-ru="Проверить ↗">Verify ↗</a></figcaption></figure>
+<figure class="gc gl rv"><button class="gimg" data-full="certs/comptia-a.webp" aria-label="Open CompTIA A+"><img src="certs/comptia-a.webp" alt="CompTIA A+" loading="lazy"></button><figcaption><b>CompTIA A+</b><span>Aug 2025</span><a class="gv" href="https://verify.comptia.org" target="_blank" rel="noopener" data-en="Verify ↗" data-fr="Vérifier ↗" data-de="Prüfen ↗" data-ru="Проверить ↗">Verify ↗</a></figcaption></figure>
+<figure class="gc gl rv"><button class="gimg" data-full="certs/webeet-devsecops.webp" aria-label="Open DevSecOps Engineer — Webeet.io"><img src="certs/webeet-devsecops.webp" alt="DevSecOps Engineer — Webeet.io" loading="lazy"></button><figcaption><b>DevSecOps Engineer — Webeet.io</b><span>320 h internship · 2026</span></figcaption></figure>
+<figure class="gc gl rv"><button class="gimg" data-full="certs/mercor-agents.webp" aria-label="Open Mercor — Introduction to Agents"><img src="certs/mercor-agents.webp" alt="Mercor — Introduction to Agents" loading="lazy"></button><figcaption><b>Mercor — Introduction to Agents</b><span>AI agent evaluation · Sep 2026</span><a class="gv" href="https://work.mercor.com/learn/verify/MRC-2026-4ZPW495A" target="_blank" rel="noopener" data-en="Verify ↗" data-fr="Vérifier ↗" data-de="Prüfen ↗" data-ru="Проверить ↗">Verify ↗</a></figcaption></figure>
+<figure class="gc gl rv"><button class="gimg" data-full="certs/llm-diploma.webp" aria-label="Open LL.M. with Honours — International Law"><img src="certs/llm-diploma.webp" alt="LL.M. with Honours — International Law" loading="lazy"></button><figcaption><b>LL.M. with Honours — International Law</b><span>National Aviation University · 2019</span></figcaption></figure>
+<figure class="gc gl rv"><button class="gimg" data-full="certs/llb-diploma.webp" aria-label="Open LL.B. — International Law"><img src="certs/llb-diploma.webp" alt="LL.B. — International Law" loading="lazy"></button><figcaption><b>LL.B. — International Law</b><span>National Aviation University · 2017</span></figcaption></figure>
   </div>
 </section>
 
@@ -597,6 +625,7 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
 </section>
 </main>
 
+<div id="lb" class="lb" aria-hidden="true"><button class="lb-x" aria-label="Close">×</button><img alt=""></div>
 <footer><div class="wrap"><span>© 2026 Serge Patrick Dima · Mainz</span><span data-en="Built with AI · secured by design" data-de="Mit KI gebaut · sicher by design" data-ru="Создано с ИИ · безопасно по замыслу" data-fr="Construit avec l'IA · sécurisé dès la conception">Built with AI · secured by design</span></div></footer>
 
 <script>
@@ -716,6 +745,11 @@ if(fine&&!RM){
   addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;pf.style.transform=`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
 }
 
+
+/* ---- certificate lightbox ---- */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.gimg').forEach(b=>b.onclick=()=>{lbi.src=b.dataset.full;lbi.alt=b.querySelector('img').alt;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 /* ---- network canvas ---- */
 if(!RM){
   const cv=document.getElementById('net'),ctx=cv.getContext('2d');let W,H,pts=[],dpr=Math.min(devicePixelRatio||1,2);
