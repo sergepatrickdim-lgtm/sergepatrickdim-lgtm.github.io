@@ -51,7 +51,8 @@ img{display:block;max-width:100%}
 main,header.nav,footer{position:relative;z-index:2}
 
 /* ---------- boot loader ---------- */
-#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
+#boot{display:none}
+.js #boot{display:grid;position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
 #boot.done{opacity:0;visibility:hidden}
 .boot-box{font:13px/1.9 var(--mono);color:var(--mut);width:min(440px,86vw)}
 .boot-box .ok{color:var(--gr)} .boot-box .c{color:var(--cy)}
