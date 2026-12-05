@@ -634,7 +634,14 @@ setTimeout(function(){document.querySelectorAll('.rv,.split').forEach(function(e
 (()=>{
 const RM=false; /* animations kept on all devices (light versions on phones) */
 let LANG='en';
-try{const s=localStorage.getItem('lang');const nl=(navigator.language||'');if(s)LANG=s;else if(nl.startsWith('fr'))LANG='fr';else if(nl.startsWith('de'))LANG='de';else if(nl.startsWith('ru')||nl.startsWith('uk'))LANG='ru'}catch(e){}
+/* Langue par défaut = langue du navigateur du visiteur (navigator.languages, par ordre de préférence).
+   Un choix manuel via le bouton n'est gardé que pour la visite en cours (sessionStorage). */
+try{localStorage.removeItem('lang')}catch(e){} /* purge l'ancien choix mémorisé à vie */
+(()=>{const map=c=>c.startsWith('fr')?'fr':c.startsWith('de')?'de':(c.startsWith('ru')||c.startsWith('uk'))?'ru':c.startsWith('en')?'en':null;
+  let pick=null;try{pick=sessionStorage.getItem('langPick')}catch(e){}
+  if(['en','fr','de','ru'].includes(pick)){LANG=pick;return}
+  const list=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+  for(const c of list){const m=map(String(c).toLowerCase());if(m){LANG=m;return}}})();
 
 /* ---- boot ---- */
 const boot=document.getElementById('boot'),bt=document.getElementById('bootTxt');
@@ -660,9 +667,8 @@ function applyLang(l){
     const v=e.getAttribute('data-'+l);
     if(e.classList.contains('split')){e.textContent=v;splitEl(e,true)}else e.innerHTML=v});
   document.querySelectorAll('#lang span').forEach(s=>s.classList.toggle('on',s.dataset.l===l));
-  try{localStorage.setItem('lang',l)}catch(e){}
 }
-const ORDER=['en','fr','de','ru'];document.getElementById('lang').onclick=()=>applyLang(ORDER[(ORDER.indexOf(LANG)+1)%ORDER.length]);
+const ORDER=['en','fr','de','ru'];document.getElementById('lang').onclick=()=>{const l=ORDER[(ORDER.indexOf(LANG)+1)%ORDER.length];applyLang(l);try{sessionStorage.setItem('langPick',l)}catch(e){}};
 
 /* ---- split text ---- */
 function splitEl(el,keepIn){
