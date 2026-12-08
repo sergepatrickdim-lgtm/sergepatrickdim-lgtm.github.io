@@ -8,7 +8,7 @@ Personal portfolio website for Serge Patrick DIMA, International Lawyer & GRC ·
 
 ## About
 
-Dual-qualified International Lawyer and Cybersecurity professional with hands-on DevSecOps experience. Specialized in GDPR compliance, ISO 27001 ISMS implementation, risk management, and cloud security infrastructure. CompTIA Security+ & A+ certified — Network+ in progress.
+Dual-qualified International Lawyer and Cybersecurity professional with hands-on DevSecOps experience. Specialized in GDPR compliance, ISO 27001 ISMS implementation, risk management, and cloud security infrastructure. CompTIA Security+, Network+ & A+ certified. Legal practice at the National Assembly of Burkina Faso and Right to Protection (Kyiv).
 
 This single-page portfolio showcases experience, skills, projects, and certifications across GRC, Compliance Engineering, DevSecOps, and International Law. Built as a pure HTML/CSS/JS file — no frameworks, no dependencies, fully self-contained and mobile-responsive.
 
