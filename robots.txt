@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sergepatrickdim-lgtm.github.io/sitemap.xml
