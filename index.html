@@ -6,9 +6,15 @@
 <title>Serge Patrick Dima — International Law & Legal Compliance · Cybersecurity · AI Evaluation · AI-Native Development</title>
 <meta name="description" content="Serge Patrick Dima — International Law and Legal Compliance professional (Master's Degree in International Law) with cybersecurity training, DevSecOps experience and AI evaluation expertise. GDPR, SOC, CompTIA A+, Security+, Network+, AI-native development. Mainz, Germany · remote.">
 <link rel="canonical" href="https://sergepatrickdim-lgtm.github.io/">
+<link rel="alternate" hreflang="en" href="https://sergepatrickdim-lgtm.github.io/">
+<link rel="alternate" hreflang="fr" href="https://sergepatrickdim-lgtm.github.io/fr/">
+<link rel="alternate" hreflang="de" href="https://sergepatrickdim-lgtm.github.io/de/">
+<link rel="alternate" hreflang="ru" href="https://sergepatrickdim-lgtm.github.io/ru/">
+<link rel="alternate" hreflang="x-default" href="https://sergepatrickdim-lgtm.github.io/">
+<script>(function(){try{var p=localStorage.getItem('lang'),here=document.documentElement.lang;if(here==='en'&&p&&p!=='en'&&['fr','de','ru'].indexOf(p)>-1){location.replace('/'+p+'/'+location.hash);}}catch(e){}})();</script>
 <meta name="author" content="Serge Patrick Dima">
 <meta name="theme-color" content="#0B0F14">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Serge Patrick Dima — International Law &amp; Legal Compliance · Cybersecurity · AI Evaluation · AI-Native Development">
 <meta property="og:description" content="Law, Security &amp; AI — turning knowledge into practical solutions. International law, cybersecurity, AI evaluation, AI-native development and customer experience. Mainz, Germany · remote.">
@@ -116,15 +122,25 @@ section[id]{scroll-margin-top:72px}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font:600 1.05rem var(--serif);color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .nav nav{display:contents}
-.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.nav ul a{display:block;padding:10px 11px;color:var(--mut);text-decoration:none;font-size:.9rem;border-radius:8px}
-.nav ul a:hover,.nav ul a[aria-current="true"]{color:var(--txt);background:var(--sf)}
+.nav-r{display:flex;align-items:center;gap:6px}
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:none;color:var(--txt);font:500 .82rem var(--mono);cursor:pointer;transition:border-color var(--t1)}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--acc)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;list-style:none;margin:0;padding:6px;background:var(--sf);border:1px solid var(--line2);border-radius:10px;box-shadow:0 18px 40px -20px rgba(0,0,0,.8);z-index:70;animation:menuIn .2s var(--ease) both}
+.lang-menu[hidden]{display:none}
+.lang-menu a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;color:var(--sub);text-decoration:none;font-size:.95rem}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:var(--sf2);color:var(--txt)}
+.lang-menu a[aria-current="true"]{color:var(--acc)}
+.lang-menu a[aria-current="true"]::after{content:"✓";font-size:.85rem}
+.nav nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav nav ul a{display:block;padding:10px 11px;color:var(--mut);text-decoration:none;font-size:.9rem;border-radius:8px}
+.nav nav ul a:hover,.nav nav ul a[aria-current="true"]{color:var(--txt);background:var(--sf)}
 .menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--txt);border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;font:500 .9rem var(--sans);cursor:pointer}
 @media (max-width:1000px){
   .menu-btn{display:block}
-  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}
-  .nav ul.open{display:flex;animation:menuIn .28s var(--ease) both}
-  .nav ul a{padding:14px 8px;font-size:1rem}
+  .nav nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  .nav nav ul.open{display:flex;animation:menuIn .28s var(--ease) both}
+  .nav nav ul a{padding:14px 8px;font-size:1rem}
 }
 
 /* motion tokens */
@@ -250,6 +266,8 @@ section[id]{scroll-margin-top:72px}
 .card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .card:hover .shot img{transform:scale(1.035)}
 #products .cards{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){#products .cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){#products .cards{grid-template-columns:1fr}}
 .card.feature{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}
 .card.feature .shot{aspect-ratio:16/9;align-self:center;margin:24px 0 24px 24px;border:1px solid var(--line);border-radius:10px}
 .card.feature .body{padding:30px}
@@ -338,6 +356,7 @@ dialog p{color:var(--mut);text-align:center;margin:10px 0 0;font-size:.9rem}
 .langs span{font-size:.88rem;color:var(--mut)}
 .langs-extra{color:var(--mut);font-size:.93rem;margin-top:14px}
 @media (max-width:760px){.langs{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.langs{grid-template-columns:1fr}}
 
 /* contact */
 .contact{padding-bottom:100px}
@@ -374,7 +393,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Serge Patrick Dima</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="nav-r">
     <nav aria-label="Main navigation">
     <ul id="menu">
       <li><a href="#profile">Profile</a></li>
@@ -387,6 +406,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <li><a href="#contact">Contact</a></li>
     </ul>
     </nav>
+    <div class="lang">
+      <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language: English. Change language">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>
+        <span>EN</span>
+      </button>
+      <ul id="lang-menu" class="lang-menu" hidden>
+        <li><a href="/" hreflang="en" lang="en" data-l="en">English</a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr" data-l="fr">Français</a></li>
+        <li><a href="/de/" hreflang="de" lang="de" data-l="de">Deutsch</a></li>
+        <li><a href="/ru/" hreflang="ru" lang="ru" data-l="ru">Русский</a></li>
+      </ul>
+    </div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
   </div>
 </header>
 
@@ -421,7 +454,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </div>
       <div class="portrait e e3">
-        <img src="img/portrait.webp" width="640" height="800" alt="Portrait of Serge Patrick Dima" fetchpriority="high">
+        <img src="/img/portrait.webp" width="640" height="800" alt="Portrait of Serge Patrick Dima" fetchpriority="high">
       </div>
     </div>
     <div class="proof e e8" role="list" aria-label="Key figures">
@@ -655,7 +688,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <div class="cards">
       <article class="card feature rv">
-        <div class="shot"><img src="img/arzana.webp" width="1200" height="675" alt="ARZANA home page at arzana.app" loading="lazy"></div>
+        <div class="shot"><img src="/img/arzana.webp" width="1200" height="675" alt="ARZANA home page at arzana.app" loading="lazy"></div>
         <div class="body">
           <div class="badges"><span class="badge b-pro">Live product</span></div>
           <p class="cat">Wellness &amp; personal development · PWA / SaaS · since Apr 2026</p>
@@ -670,7 +703,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
       <article class="card feature rv">
-        <div class="shot"><img src="img/impacta.webp" width="1200" height="675" alt="IMPACTA prototype home screen" loading="lazy"></div>
+        <div class="shot"><img src="/img/impacta.webp" width="1200" height="675" alt="IMPACTA prototype home screen" loading="lazy"></div>
         <div class="body">
           <div class="badges"><span class="badge b-amb">Prototype</span></div>
           <p class="cat">Project execution &amp; evidence management · SaaS</p>
@@ -868,8 +901,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <h3 class="sub rv">Education</h3>
     <div class="degrees">
       <article class="deg feat rv">
-        <button type="button" class="zoom" data-src="certs/master-diploma.webp" data-cap="Master's Diploma with Honours — National Aviation University (document number hidden)" aria-label="Enlarge the Master's diploma">
-          <img src="certs/master-diploma.webp" width="1600" height="1138" alt="Master's Diploma with Honours, National Aviation University, 2019 — front page, document number hidden" loading="lazy">
+        <button type="button" class="zoom" data-src="/certs/master-diploma.webp" data-cap="Master's Diploma with Honours — National Aviation University (document number hidden)" aria-label="Enlarge the Master's diploma">
+          <img src="/certs/master-diploma.webp" width="1600" height="1138" alt="Master's Diploma with Honours, National Aviation University, 2019 — front page, document number hidden" loading="lazy">
         </button>
         <div class="body">
           <span class="badge b-pro">Degree</span>
@@ -881,8 +914,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
       <article class="deg rv">
-        <button type="button" class="zoom" data-src="certs/bachelor-diploma.webp" data-cap="Bachelor's Diploma — National Aviation University (document number hidden)" aria-label="Enlarge the Bachelor's diploma">
-          <img src="certs/bachelor-diploma.webp" width="1600" height="1135" alt="Bachelor's Diploma, National Aviation University, 2017 — front page, document number hidden" loading="lazy">
+        <button type="button" class="zoom" data-src="/certs/bachelor-diploma.webp" data-cap="Bachelor's Diploma — National Aviation University (document number hidden)" aria-label="Enlarge the Bachelor's diploma">
+          <img src="/certs/bachelor-diploma.webp" width="1600" height="1135" alt="Bachelor's Diploma, National Aviation University, 2017 — front page, document number hidden" loading="lazy">
         </button>
         <div class="body">
           <span class="badge b-pro">Degree</span>
@@ -920,12 +953,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       </div>
     </div>
     <div class="gal">
-      <figure class="rv"><button type="button" class="zoom" data-src="certs/msit-soc-analyst.webp" data-cap="SOC Analyst training programme — MSIT Berlin" aria-label="Enlarge SOC Analyst programme certificate"><img src="certs/msit-soc-analyst.webp" alt="SOC Analyst training programme certificate, MSIT Berlin" loading="lazy"></button><figcaption>SOC Analyst programme</figcaption></figure>
-      <figure class="rv"><button type="button" class="zoom" data-src="certs/comptia-security.webp" data-cap="CompTIA Security+" aria-label="Enlarge CompTIA Security+ certificate"><img src="certs/comptia-security.webp" alt="CompTIA Security+ certificate" loading="lazy"></button><figcaption>CompTIA Security+</figcaption></figure>
-      <figure class="rv"><button type="button" class="zoom" data-src="certs/comptia-network.webp" data-cap="CompTIA Network+" aria-label="Enlarge CompTIA Network+ certificate"><img src="certs/comptia-network.webp" alt="CompTIA Network+ certificate" loading="lazy"></button><figcaption>CompTIA Network+</figcaption></figure>
-      <figure class="rv"><button type="button" class="zoom" data-src="certs/comptia-a.webp" data-cap="CompTIA A+" aria-label="Enlarge CompTIA A+ certificate"><img src="certs/comptia-a.webp" alt="CompTIA A+ certificate" loading="lazy"></button><figcaption>CompTIA A+</figcaption></figure>
-      <figure class="rv"><button type="button" class="zoom" data-src="certs/webeet-devsecops.webp" data-cap="DevSecOps internship certificate — Webeet.io" aria-label="Enlarge Webeet internship certificate"><img src="certs/webeet-devsecops.webp" alt="DevSecOps internship certificate, Webeet.io" loading="lazy"></button><figcaption>Webeet.io internship</figcaption></figure>
-      <figure class="rv"><button type="button" class="zoom" data-src="certs/mercor-agents.webp" data-cap="Mercor — Introduction to Agents" aria-label="Enlarge Mercor certificate"><img src="certs/mercor-agents.webp" alt="Mercor Introduction to Agents certificate" loading="lazy"></button><figcaption>Mercor — Agents</figcaption></figure>
+      <figure class="rv"><button type="button" class="zoom" data-src="/certs/msit-soc-analyst.webp" data-cap="SOC Analyst training programme — MSIT Berlin" aria-label="Enlarge SOC Analyst programme certificate"><img src="/certs/msit-soc-analyst.webp" alt="SOC Analyst training programme certificate, MSIT Berlin" loading="lazy"></button><figcaption>SOC Analyst programme</figcaption></figure>
+      <figure class="rv"><button type="button" class="zoom" data-src="/certs/comptia-security.webp" data-cap="CompTIA Security+" aria-label="Enlarge CompTIA Security+ certificate"><img src="/certs/comptia-security.webp" alt="CompTIA Security+ certificate" loading="lazy"></button><figcaption>CompTIA Security+</figcaption></figure>
+      <figure class="rv"><button type="button" class="zoom" data-src="/certs/comptia-network.webp" data-cap="CompTIA Network+" aria-label="Enlarge CompTIA Network+ certificate"><img src="/certs/comptia-network.webp" alt="CompTIA Network+ certificate" loading="lazy"></button><figcaption>CompTIA Network+</figcaption></figure>
+      <figure class="rv"><button type="button" class="zoom" data-src="/certs/comptia-a.webp" data-cap="CompTIA A+" aria-label="Enlarge CompTIA A+ certificate"><img src="/certs/comptia-a.webp" alt="CompTIA A+ certificate" loading="lazy"></button><figcaption>CompTIA A+</figcaption></figure>
+      <figure class="rv"><button type="button" class="zoom" data-src="/certs/webeet-devsecops.webp" data-cap="DevSecOps internship certificate — Webeet.io" aria-label="Enlarge Webeet internship certificate"><img src="/certs/webeet-devsecops.webp" alt="DevSecOps internship certificate, Webeet.io" loading="lazy"></button><figcaption>Webeet.io internship</figcaption></figure>
+      <figure class="rv"><button type="button" class="zoom" data-src="/certs/mercor-agents.webp" data-cap="Mercor — Introduction to Agents" aria-label="Enlarge Mercor certificate"><img src="/certs/mercor-agents.webp" alt="Mercor Introduction to Agents certificate" loading="lazy"></button><figcaption>Mercor — Agents</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1012,6 +1045,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { close(); btn.focus(); } });
+
+  // Language selector: dropdown, saved preference, keep section and scroll position
+  const lbtn = document.querySelector('.lang-btn'), lmenu = document.getElementById('lang-menu'), here = document.documentElement.lang;
+  const lclose = (focus) => { lmenu.hidden = true; lbtn.setAttribute('aria-expanded', 'false'); if (focus) lbtn.focus(); };
+  lmenu.querySelectorAll('a').forEach(a => { if (a.dataset.l === here) a.setAttribute('aria-current', 'true'); });
+  lbtn.addEventListener('click', e => { e.stopPropagation(); const open = lmenu.hidden; lmenu.hidden = !open; lbtn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) (lmenu.querySelector('[aria-current="true"]') || lmenu.querySelector('a')).focus(); });
+  document.addEventListener('click', e => { if (!lmenu.hidden && !e.target.closest('.lang')) lclose(false); });
+  lmenu.addEventListener('keydown', e => {
+    const items = [...lmenu.querySelectorAll('a')], i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); lclose(true); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  lmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    try {
+      localStorage.setItem('lang', a.dataset.l);
+      // remember the section in view and how far into it the reader is
+      const secs = [...document.querySelectorAll('main section[id], header.hero, .hero')];
+      let at = null; secs.forEach(x => { if (x.getBoundingClientRect().top <= 90) at = x; });
+      const r = at ? at.getBoundingClientRect() : null;
+      sessionStorage.setItem('langScroll', JSON.stringify(at && at.id ? { id: at.id, f: Math.min(1, Math.max(0, (90 - r.top) / r.height)) } : { y: scrollY }));
+    } catch (err) {}
+    location.href = a.getAttribute('href') + location.hash;
+  }));
+  try {
+    const r = sessionStorage.getItem('langScroll');
+    if (r !== null) {
+      sessionStorage.removeItem('langScroll');
+      const go = () => { try { const o = JSON.parse(r), el = o.id && document.getElementById(o.id);
+        scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY + o.f * el.offsetHeight - 90 : (o.y || 0), behavior: 'instant' }); } catch (err) {} };
+      if (document.readyState === 'complete') go(); else addEventListener('load', go);
+    }
+  } catch (err) {}
 
   // Document preview (native dialog)
   const lb = document.getElementById('lb'), li = lb.querySelector('img'), lp = lb.querySelector('p');
