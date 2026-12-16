@@ -70,6 +70,7 @@ h2{font-size:clamp(1.8rem,3.2vw,2.4rem)}
 h3{font-size:1.2rem}
 p{margin:0 0 1em}
 .mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kicker{font:500 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
 .muted{color:var(--mut)}
 section{padding:110px 0 0}
@@ -233,6 +234,36 @@ dialog p{color:var(--mut);text-align:center;margin:10px 0 0;font-size:.9rem}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:.86rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+/* dynamic layer */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--acc),#7DD3FC);z-index:60}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(59,201,176,.18),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.rotator{font:500 1rem var(--mono);color:var(--mut);margin:-8px 0 20px;min-height:1.6em}
+.rotator .w{color:var(--txt);border-right:2px solid var(--acc);padding-right:3px}
+.marq{border-block:1px solid var(--line);margin-top:72px;overflow:hidden;white-space:nowrap;padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-t{display:inline-flex;gap:40px;font:400 .88rem var(--mono);color:var(--mut)}
+.marq-t span::before{content:"◆";color:var(--acc);margin-right:12px;font-size:.6em;vertical-align:middle}
+.card,.pillar,.skill{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;position:relative}
+.card:hover,.pillar:hover,.skill:hover{transform:translateY(-4px);border-color:#2E6F66;box-shadow:0 14px 40px -18px rgba(59,201,176,.35)}
+.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(59,201,176,.09),transparent 45%)}
+.glow:hover::after{opacity:1}
+.exp{position:relative}
+.exp::before{content:"";position:absolute;left:-18px;top:0;width:2px;height:var(--fill,0%);background:linear-gradient(var(--acc),transparent);transition:height .2s linear}
+@media (max-width:1180px){.exp::before{display:none}}
+.portrait{position:relative}
+.portrait::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(59,201,176,.25)}
+@media (prefers-reduced-motion:no-preference){
+  .marq-t{animation:marq 40s linear infinite}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  .portrait{animation:float 7s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .rotator .w{animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+}
+@media (prefers-reduced-motion:reduce){#net{display:none}.card:hover,.pillar:hover,.skill:hover{transform:none}}
+
 /* motion: light fade only, and only when allowed */
 @media (prefers-reduced-motion:no-preference){
   .js .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
@@ -244,6 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
+<div id="prog" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap">
@@ -263,17 +295,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="top" aria-label="Introduction">
+  <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Mainz, Germany · open to remote roles</p>
       <h1>Serge Patrick Dima</h1>
       <p class="position">International Law &amp; Compliance · Cybersecurity · AI Evaluation</p>
+      <p class="rotator"><span class="sr-only">Roles: AI Evaluator, Legal &amp; Compliance, SOC Analyst, DevSecOps, Vibe coder.</span><span aria-hidden="true">&gt;_ <span class="w" id="rot">AI Evaluator</span></span></p>
       <p class="lede">International law and compliance professional. I evaluate AI models on international law for Mercor, translate GDPR, NIS2 and DORA requirements into practical controls, and bring hands-on security training to the systems behind them.</p>
       <p class="degree"><b>Master's Degree in International Law (with Honours)</b> · 3,000-hour SOC Analyst Program · CompTIA Trifecta (A+, Network+, Security+)</p>
       <div class="proof" role="list">
-        <div role="listitem"><b>20</b><span>solar installations configured remotely</span></div>
-        <div role="listitem"><b>~300</b><span>registered free users on ARZANA</span></div>
-        <div role="listitem"><b>3,000 h</b><span>SOC Analyst program</span></div>
+        <div role="listitem"><b data-count="20">20</b><span>solar installations configured remotely</span></div>
+        <div role="listitem"><b data-count="300" data-pre="~">~300</b><span>registered free users on ARZANA</span></div>
+        <div role="listitem"><b data-count="3000" data-suf=" h" data-sep="1">3,000 h</b><span>SOC Analyst program</span></div>
         <div role="listitem"><b>4 + B1</b><span>working languages, plus German (B1)</span></div>
       </div>
       <div class="btns">
@@ -285,6 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <img src="img/portrait.webp" width="640" height="800" alt="Portrait of Serge Patrick Dima" fetchpriority="high">
     </div>
   </div>
+  <div class="marq" aria-hidden="true"><div class="marq-t" id="marq"><span>Claude Code</span><span>Vibe coding</span><span>Next.js · Supabase</span><span>LLM evaluation</span><span>GDPR · NIS2 · DORA</span><span>ISO 27001</span><span>EU AI Act</span><span>SOC · SIEM · ELK</span><span>Terraform · Ansible</span><span>GitHub Actions · Gitleaks</span><span>MikroTik · VLAN</span><span>STRIDE · NIST CSF</span><span>International Law</span></div></div>
 </section>
 
 <!-- PROFILE -->
@@ -296,22 +331,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <p class="thread rv">I read the rule, secure the system, evaluate the AI, and explain it to the people who use it.</p>
     <div class="pillars">
-      <article class="pillar rv">
+      <article class="pillar glow rv">
         <span class="num">01</span>
         <h3>International Law &amp; Compliance</h3>
         <p>Master's Degree in International Law with honours (2019) and Bachelor's Degree in International Law (2017), National Aviation University, Kyiv — an institution listed with H+ status in the German Anabin database. Professional qualification on the diploma: International Lawyer, Translator. Doctoral studies in International Law, interrupted in 2022. Legal intern at the National Assembly of Burkina Faso and at the NGO Right to Protection; peer-reviewed research on West African legal systems. Hands-on experience applying GDPR, NIS2, DORA, ISO 27001 and the EU AI Act, without formal certification in these frameworks.</p>
       </article>
-      <article class="pillar rv">
+      <article class="pillar glow rv">
         <span class="num">02</span>
         <h3>Cybersecurity, DevSecOps &amp; GRC</h3>
         <p>Graduate of a 3,000-hour SOC Analyst program (AZAV-certified, MSIT Berlin); CompTIA Security+, Network+ and A+. DevSecOps internship on a live AWS platform, with Team Lead responsibilities on project assignments. Network and OT security work across 20 solar installations.</p>
       </article>
-      <article class="pillar rv">
+      <article class="pillar glow rv">
         <span class="num">03</span>
-        <h3>AI Evaluation &amp; Product Development</h3>
-        <p>AI Tutor in international law at Mercor: I evaluate model answers against detailed guidelines and write expert corrections. I build my own products with AI-assisted development and test them.</p>
+        <h3>AI Evaluation &amp; Vibe Coding</h3>
+        <p>AI Tutor in international law at Mercor: I evaluate model answers against detailed guidelines and write expert corrections. I am also a vibe coder: I build full web products by directing AI coding agents (Claude Code in VS Code), reviewing every output and testing each path — ARZANA is live at arzana.app.</p>
       </article>
-      <article class="pillar rv">
+      <article class="pillar glow rv">
         <span class="num">04</span>
         <h3>Customer Support &amp; Client Relations</h3>
         <p>My career started in customer support. I handled client communication across email, phone and live chat, and managed 50+ B2B accounts.</p>
@@ -439,7 +474,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <div class="cards">
 
-      <article class="card rv" data-c="law sec">
+      <article class="card glow rv" data-c="law sec">
         <div class="body">
           <div class="badges"><span class="badge b-pro">Professional</span><span class="badge b-st">Merged</span></div>
           <p class="cat">GRC engineering · Webeet.io</p>
@@ -458,7 +493,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="sec">
+      <article class="card glow rv" data-c="sec">
         <div class="body">
           <div class="badges"><span class="badge b-pro">Professional</span><span class="badge b-st">Merged</span></div>
           <p class="cat">DevSecOps · Webeet.io</p>
@@ -473,7 +508,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="sec">
+      <article class="card glow rv" data-c="sec">
         <div class="body">
           <div class="badges"><span class="badge b-pro">Professional</span><span class="badge b-st">Merged</span></div>
           <p class="cat">Infrastructure security · Webeet.io</p>
@@ -487,7 +522,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="sec">
+      <article class="card glow rv" data-c="sec">
         <div class="body">
           <div class="badges"><span class="badge b-ind">Independent</span><span class="badge b-st">Deployed · 2026 – present</span></div>
           <p class="cat">OT / ICS network security · Burkina Faso</p>
@@ -505,15 +540,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="ai">
+      <article class="card glow rv" data-c="ai">
         <div class="body">
           <div class="badges"><span class="badge b-per">Personal project</span><span class="badge b-st">Deployed</span></div>
-          <p class="cat">Wellness web app · since Apr 2026</p>
+          <p class="cat">Wellness web app · vibe-coded · since Apr 2026</p>
           <h3>ARZANA</h3>
           <p class="sum">Wellness content inspired by African traditions — meditations, breathing exercises, rituals, sounds and a journal — with a free 7-day trial and Mobile Money payment. ~300 registered free users.</p>
           <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Vercel</li></ul>
           <details><summary>Case study</summary><dl>
-            <dt>My role</dt><dd>Founder; built with AI-assisted development.</dd>
+            <dt>My role</dt><dd>Founder; vibe-coded end to end with Claude Code (AI-assisted development).</dd>
             <dt>Technologies</dt><dd>Next.js, TypeScript, Tailwind CSS, Supabase (PostgreSQL, Auth), Vercel.</dd>
             <dt>Usage</dt><dd>~300 registered free users. No active-user or paying-subscriber figures are claimed.</dd>
           </dl></details>
@@ -521,7 +556,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="ai">
+      <article class="card glow rv" data-c="ai">
         <div class="shot"><img src="img/impacta.webp" width="1200" height="675" alt="IMPACTA prototype home screen" loading="lazy"></div>
         <div class="body">
           <div class="badges"><span class="badge b-pro2">Prototype</span><span class="badge b-st">Tested</span></div>
@@ -538,7 +573,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="ai">
+      <article class="card glow rv" data-c="ai">
         <div class="body">
           <div class="badges"><span class="badge b-per">Personal project</span><span class="badge b-st">Not public</span></div>
           <p class="cat">Marketplace · Burkina Faso</p>
@@ -554,7 +589,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="ai">
+      <article class="card glow rv" data-c="ai">
         <div class="body">
           <div class="badges"><span class="badge b-per">Personal project</span><span class="badge b-st">Not public</span></div>
           <p class="cat">Maintenance tracking</p>
@@ -567,7 +602,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="ai">
+      <article class="card glow rv" data-c="ai">
         <div class="body">
           <div class="badges"><span class="badge b-pro2">Pilot</span></div>
           <p class="cat">AI agent for customer messaging</p>
@@ -581,7 +616,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="law">
+      <article class="card glow rv" data-c="law">
         <div class="body">
           <div class="badges"><span class="badge b-tr">Training</span><span class="badge b-st">Mar 2026</span></div>
           <p class="cat">GRC · independent exercise</p>
@@ -594,7 +629,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="sec law">
+      <article class="card glow rv" data-c="sec law">
         <div class="body">
           <div class="badges"><span class="badge b-tr">Training</span><span class="badge b-st">Mar 2026</span></div>
           <p class="cat">Security architecture · MSIT Berlin</p>
@@ -607,7 +642,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </div>
       </article>
 
-      <article class="card rv" data-c="sec">
+      <article class="card glow rv" data-c="sec">
         <div class="body">
           <div class="badges"><span class="badge b-tr">Training</span></div>
           <p class="cat">SOC home lab</p>
@@ -658,12 +693,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <h2 id="skills-h">Skills, with the evidence behind them</h2>
     </div>
     <div class="skills">
-      <div class="skill rv"><h3>Law &amp; Compliance</h3><p>Legal research and analysis, legislative drafting, contract drafting, hands-on GDPR, NIS2, DORA, ISO 27001 and EU AI Act work, DPIA, risk assessment.</p><p class="ev">→ National Assembly · Right to Protection · Aurore-Afrique · FinSecure · Webeet</p></div>
-      <div class="skill rv"><h3>Security</h3><p>SOC monitoring, SIEM/ELK, incident response, STRIDE, NIST CSF, network segmentation, OT network security.</p><p class="ev">→ MSIT · LexSOC · solar installations</p></div>
-      <div class="skill rv"><h3>DevSecOps &amp; Cloud</h3><p>Terraform, Ansible, GitHub Actions, Gitleaks, AWS (S3, SSM).</p><p class="ev">→ Webeet</p></div>
-      <div class="skill rv"><h3>AI</h3><p>LLM evaluation, guideline-based feedback, AI agent evaluation, AI-assisted development, automated testing (Playwright).</p><p class="ev">→ Mercor · ARZANA · IMPACTA · Kadi</p></div>
-      <div class="skill rv"><h3>Customer-facing</h3><p>Multichannel support (email, phone, live chat), B2B account management, client retention.</p><p class="ev">→ Fashion Atlas · Neosystem</p></div>
-      <div class="skill rv"><h3>Languages</h3><p>Working languages: French (native), English (C1), Russian and Ukrainian (professional working proficiency). German: B1. Also spoken: Mooré, Dioula.</p><p class="ev">→ Translator qualification on the Master's diploma</p></div>
+      <div class="skill glow rv"><h3>Law &amp; Compliance</h3><p>Legal research and analysis, legislative drafting, contract drafting, hands-on GDPR, NIS2, DORA, ISO 27001 and EU AI Act work, DPIA, risk assessment.</p><p class="ev">→ National Assembly · Right to Protection · Aurore-Afrique · FinSecure · Webeet</p></div>
+      <div class="skill glow rv"><h3>Security</h3><p>SOC monitoring, SIEM/ELK, incident response, STRIDE, NIST CSF, network segmentation, OT network security.</p><p class="ev">→ MSIT · LexSOC · solar installations</p></div>
+      <div class="skill glow rv"><h3>DevSecOps &amp; Cloud</h3><p>Terraform, Ansible, GitHub Actions, Gitleaks, AWS (S3, SSM).</p><p class="ev">→ Webeet</p></div>
+      <div class="skill glow rv"><h3>AI &amp; Vibe Coding</h3><p>LLM evaluation, guideline-based feedback, AI agent evaluation, vibe coding with Claude Code (Next.js, Supabase, Vercel), automated testing (Playwright).</p><p class="ev">→ Mercor · ARZANA · IMPACTA · Kadi</p></div>
+      <div class="skill glow rv"><h3>Customer-facing</h3><p>Multichannel support (email, phone, live chat), B2B account management, client retention.</p><p class="ev">→ Fashion Atlas · Neosystem</p></div>
+      <div class="skill glow rv"><h3>Languages</h3><p>Working languages: French (native), English (C1), Russian and Ukrainian (professional working proficiency). German: B1. Also spoken: Mooré, Dioula.</p><p class="ev">→ Translator qualification on the Master's diploma</p></div>
     </div>
   </div>
 </section>
@@ -755,7 +790,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p>Mainz, Germany · open to remote roles and missions across the EU. Email is the fastest way to reach me.</p>
     </div>
     <ul class="roles rv" aria-label="Roles I'm open to">
-      <li>Legal &amp; Compliance Expert</li><li>AI Trainer</li><li>AI Evaluator</li><li>Cybersecurity Domain Expert</li><li>AI Product Tester</li><li>Customer Support Evaluator</li><li>Consumer Safety &amp; Security Evaluator</li><li>Compliance / GRC Analyst</li><li>SOC Analyst</li>
+      <li>Legal &amp; Compliance Expert</li><li>Vibe Coder · AI-assisted Developer</li><li>AI Trainer</li><li>AI Evaluator</li><li>Cybersecurity Domain Expert</li><li>AI Product Tester</li><li>Customer Support Evaluator</li><li>Consumer Safety &amp; Security Evaluator</li><li>Compliance / GRC Analyst</li><li>SOC Analyst</li>
     </ul>
     <div class="btns rv">
       <a class="btn btn-p" href="mailto:sergepatrickdim@gmail.com">sergepatrickdim@gmail.com</a>
@@ -811,6 +846,75 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'));
   }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(s => s && so.observe(s));
+
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll progress + experience line
+  const prog = document.getElementById('prog'), exp = document.querySelector('.exp');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+    const r = exp.getBoundingClientRect();
+    exp.style.setProperty('--fill', Math.min(Math.max((innerHeight * .7 - r.top) / r.height, 0), 1) * 100 + '%');
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Marquee: duplicate content for a seamless loop
+  const mq = document.getElementById('marq'); mq.innerHTML += mq.innerHTML;
+
+  if (!RM) {
+    // Role rotator (typed)
+    const roles = ['AI Evaluator', 'Legal & Compliance', 'SOC Analyst', 'DevSecOps', 'Vibe coder'];
+    const el = document.getElementById('rot'); let r = 0, c = roles[0].length, del = true;
+    const tick = () => {
+      const w = roles[r % roles.length];
+      if (del) { c--; el.textContent = w.slice(0, c); if (c === 0) { del = false; r++; } }
+      else { const n = roles[r % roles.length]; c++; el.textContent = n.slice(0, c); if (c === n.length) { del = true; return setTimeout(tick, 1800); } }
+      setTimeout(tick, del ? 35 : 70);
+    };
+    setTimeout(tick, 1800);
+
+    // Count-up numbers
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      const t = e.target, n = +t.dataset.count, pre = t.dataset.pre || '', suf = t.dataset.suf || '', t0 = performance.now();
+      const fmt = v => t.dataset.sep ? v.toLocaleString('en-US') : v;
+      const f = now => { const p = Math.min((now - t0) / 1300, 1); t.textContent = pre + fmt(Math.round(n * (1 - Math.pow(1 - p, 3)))) + suf; if (p < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }), { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(e => cio.observe(e));
+
+    // Cursor glow on cards (pointer devices only)
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      document.querySelectorAll('.glow').forEach(el => el.addEventListener('mousemove', e => {
+        const b = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - b.left) + 'px'); el.style.setProperty('--my', (e.clientY - b.top) + 'px');
+      }));
+    }
+
+    // Hero network canvas (light, pauses when off-screen)
+    const cv = document.getElementById('net'), ctx = cv.getContext('2d'), hero = document.querySelector('.hero');
+    let W, H, pts = [], run = true; const dpr = Math.min(devicePixelRatio || 1, 2), mouse = { x: -999, y: -999 };
+    const size = () => { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, W * H / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 })); };
+    size(); addEventListener('resize', size);
+    hero.addEventListener('mousemove', e => { const b = hero.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
+    hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
+    new IntersectionObserver(es => { run = es[0].isIntersecting; if (run) requestAnimationFrame(draw); }).observe(hero);
+    function draw() {
+      if (!run) return;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) { const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) { ctx.strokeStyle = `rgba(59,201,176,${.16 * (1 - d / 130)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (dm < 170) { ctx.strokeStyle = `rgba(125,211,252,${.35 * (1 - dm / 170)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(59,201,176,.55)'; ctx.beginPath(); ctx.arc(a.x, a.y, 1.6, 0, 7); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+  }
 
   // Light fade-in; skipped entirely when reduced motion is requested
   const els = document.querySelectorAll('.rv');
