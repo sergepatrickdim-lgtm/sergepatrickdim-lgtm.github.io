@@ -1,12 +1,12 @@
 # Serge Patrick Dima — Portfolio
 
-International Law & Compliance · Cybersecurity · AI Evaluation
+International Law & Compliance · Cybersecurity · AI Evaluation · Product Development · Customer Experience
 
 Live site: https://sergepatrickdim-lgtm.github.io
 
 ## About
 
-International law and compliance professional (Master's Degree in International Law, with honours), graduate of a 3,000-hour SOC Analyst program (MSIT Berlin) and AI Tutor in international law at Mercor. Based in Mainz, Germany.
+Master's Degree in International Law (with Honours), 3,000-hour AZAV-certified SOC Analyst training programme (MSIT Berlin), CompTIA Trifecta, AI Tutor in international law at Mercor, and vibe coder / AI product builder (ARZANA). Based in Mainz, Germany.
 
 ## Site
 
@@ -21,7 +21,7 @@ Only documented facts are published. Each project is labelled by origin (profess
 
 ## Backup
 
-The previous version of the site is kept on the branch `backup/v1-before-redesign`.
+Previous versions are kept on the branches `backup/v1-before-redesign` (original site) and `backup/v2.1-dynamic-2026-12-16`.
 
 ## Contact
 
