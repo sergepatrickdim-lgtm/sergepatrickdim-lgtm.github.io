@@ -128,7 +128,7 @@ T1 = [
  "3.000-stündige SOC-Analyst-Weiterbildung, Schwachstellen- und Risikoanalyse, STRIDE, Übungen zu ISO 27001 und GRC",
  "программа SOC Analyst (3000 часов), анализ уязвимостей и рисков, STRIDE, практические задания по ISO 27001 и GRC"),
 ("Certified:","Certifié :","Zertifiziert:","Сертификаты:"),
-("AI Tutor — Legal Domain Expert (International Law) at Mercor","AI Tutor — expert du domaine juridique (droit international) chez Mercor","AI Tutor — Fachexperte Recht (Völkerrecht) bei Mercor","AI Tutor — эксперт в области права (международное право) в Mercor"),
+("Legal & Compliance Domain Expert — AI Evaluation at Mercor","Expert du domaine Legal & Compliance — évaluation de l'IA chez Mercor","Fachexperte Legal & Compliance — KI-Evaluierung bei Mercor","Эксперт в области права и комплаенса — оценка ИИ в Mercor"),
 ("Legal reasoning assessment, factual accuracy and source verification","Évaluation du raisonnement juridique, de l'exactitude factuelle et vérification des sources","Bewertung juristischer Argumentation, sachlicher Richtigkeit und Quellenprüfung","Оценка юридической аргументации, фактической точности и проверка источников"),
 ("Instruction following and response quality assessment","Respect des consignes et évaluation de la qualité des réponses","Befolgung von Anweisungen und Bewertung der Antwortqualität","Соблюдение инструкций и оценка качества ответов"),
 ("Expert corrections and structured feedback","Corrections d'expert et retours structurés","Fachliche Korrekturen und strukturiertes Feedback","Экспертные исправления и структурированная обратная связь"),

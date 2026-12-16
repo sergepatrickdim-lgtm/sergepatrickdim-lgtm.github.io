@@ -18,4 +18,11 @@ T4 = [
 ("Client Relations Specialist","Spécialiste des relations clients","Spezialist für Kundenbeziehungen","Специалист по работе с клиентами"),
 ("Introduction to Agents — Mercor ·","Introduction to Agents (cours) — Mercor ·","Introduction to Agents (Kurs) — Mercor ·","Introduction to Agents (курс) — Mercor ·"),
 ("Pre Security Certificate — TryHackMe","Pre Security Certificate — TryHackMe","Pre Security Certificate — TryHackMe","Pre Security Certificate — TryHackMe"),
+("Honours & Awards","Distinctions","Auszeichnungen","Награды и отличия"),
+("Gratitude of the African Council — African Council of Ukraine","Remerciements du Conseil africain — Conseil africain d'Ukraine","Dankesurkunde des Afrikanischen Rates — Afrikanischer Rat der Ukraine","Благодарность Африканского совета — Африканский совет Украины"),
+("· April 2017","· avril 2017","· April 2017","· апрель 2017"),
+("Best Paper Award — National Aviation University, Kyiv","Prix du meilleur article — Université nationale d'aviation, Kyiv","Best Paper Award — Nationale Luftfahrtuniversität, Kyjiw","Премия за лучшую статью — Национальный авиационный университет, Киев"),
+("· March 2017","· mars 2017","· März 2017","· март 2017"),
+("Award certificate for participation in the Model United Nations Conference","Attestation de participation à la conférence Model United Nations","Urkunde für die Teilnahme an der Model-United-Nations-Konferenz","Сертификат участника конференции «Модель ООН»"),
+("· April 2016","· avril 2016","· April 2016","· апрель 2016"),
 ]

@@ -6,7 +6,7 @@ Live site: https://sergepatrickdim-lgtm.github.io
 
 ## About
 
-Master's Degree in International Law (with Honours), 3,000-hour AZAV-certified SOC Analyst training programme (MSIT Berlin), CompTIA Trifecta, AI Tutor in international law at Mercor, and vibe coder / AI product builder (ARZANA). Based in Mainz, Germany.
+Master's Degree in International Law (with Honours), 3,000-hour AZAV-certified SOC Analyst training programme (MSIT Berlin), CompTIA Trifecta, Legal & Compliance Domain Expert (AI evaluation) at Mercor, and vibe coder / AI product builder (ARZANA). Based in Mainz, Germany.
 
 ## Site
 
