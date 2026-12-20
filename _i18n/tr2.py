@@ -104,7 +104,7 @@ T2 = [
 ("08 · Iteration","08 · Itération","08 · Iteration","08 · Итерации"),
 ("Improvements from real use and feedback","Améliorations issues de l'usage réel et des retours","Verbesserungen aus realer Nutzung und Feedback","Улучшения на основе реального использования и отзывов"),
 ("Live product","Produit en ligne","Live-Produkt","Работающий продукт"),
-("Wellness & personal development · PWA / SaaS · since Apr 2026","Bien-être et développement personnel · PWA / SaaS · depuis avr. 2026","Wellness & persönliche Entwicklung · PWA / SaaS · seit Apr. 2026","Велнес и личностное развитие · PWA / SaaS · с апр. 2026"),
+("Wellness & personal development · PWA / SaaS · built Apr 2026 – Nov 2026","Bien-être et développement personnel · PWA / SaaS · conçu d'avr. 2026 à nov. 2026","Wellness & persönliche Entwicklung · PWA / SaaS · entwickelt Apr. 2026 – Nov. 2026","Велнес и личностное развитие · PWA / SaaS · разработан с апр. по нояб. 2026"),
 ("Problem","Problème","Problem","Проблема"),
 ("Wellness guidance rooted in African traditions is hard to find in French, with local payment methods.","Un accompagnement bien-être ancré dans les traditions africaines est difficile à trouver en français, avec des moyens de paiement locaux.","Wellness-Begleitung, die in afrikanischen Traditionen verwurzelt ist, ist auf Französisch und mit lokalen Zahlungsmethoden schwer zu finden.","Велнес-практики, основанные на африканских традициях, трудно найти на французском языке и с местными способами оплаты."),
 ("What I built","Ce que j'ai construit","Was ich gebaut habe","Что я создал"),
