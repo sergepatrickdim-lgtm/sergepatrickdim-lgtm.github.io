@@ -431,7 +431,31 @@ footer{border-color:#dcb77155}.contact{padding-bottom:72px}dialog#lb{border:1px 
 }
 .proof b{font-variant-numeric:tabular-nums}
 @media(max-width:1220px){.nav nav ul.open{max-height:calc(100dvh - 72px);overflow:auto}}
-.job .meta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.orgmark{width:54px;height:54px;object-fit:contain;background:white;padding:6px;border-radius:12px;box-shadow:0 0 0 1px #e6c27b55,0 5px 16px #0003}.orgmark.icon0{padding:0}.orgmark.bf{padding:2px}@media(max-width:760px){.job .meta{flex-direction:row;align-items:center;margin-bottom:6px}.orgmark{width:44px;height:44px}}.flag{display:inline-block;width:28px;height:auto;vertical-align:middle;margin-right:9px;border-radius:3px;box-shadow:0 0 0 1px #ffffff38}.lang-code .flag{width:21px;margin-right:6px}.lang-btn svg{display:none}.langs-extra{line-height:2}.lang-code{white-space:nowrap}</style></head><body><svg style="position:absolute;width:0;height:0;margin:0" aria-hidden="true"><defs><clipPath id="portrait" clipPathUnits="objectBoundingBox"><path d="M0.06140 1.00000 Q0.06619 0.97608 0.08214 0.94338 Q0.08772 0.91946 0.09968 0.91148 L0.09809 0.88517 L0.10925 0.86922 L0.10686 0.85885 L0.11324 0.84290 L0.10925 0.83493 L0.11722 0.80064 L0.11643 0.78947 L0.13238 0.72967 L0.14035 0.70255 L0.14833 0.68979 L0.14753 0.67384 L0.16029 0.64115 Q0.18022 0.60287 0.19936 0.59729 L0.24402 0.58293 L0.29825 0.56140 L0.37480 0.52233 L0.38596 0.50239 L0.38836 0.47528 Q0.36124 0.46810 0.35327 0.44657 L0.32695 0.38357 L0.31340 0.33014 L0.31100 0.29825 Q0.29107 0.28549 0.29107 0.24322 Q0.29187 0.21611 0.31978 0.21292 Q0.33573 0.13477 0.37799 0.09968 Q0.42663 0.04545 0.50638 0.04147 Q0.59649 0.04466 0.62759 0.12679 Q0.64354 0.16667 0.63397 0.24402 Q0.65550 0.23923 0.65710 0.27911 Q0.64912 0.31180 0.62919 0.34928 L0.61962 0.35566 L0.61483 0.41547 L0.62520 0.43700 Q0.63557 0.43541 0.64434 0.45215 L0.69059 0.50159 L0.83493 0.56220 L0.93939 0.60606 Q0.96252 0.62998 0.96810 0.71212 L0.97608 0.72648 L0.97767 0.74960 L0.99442 0.79346 L1.00000 0.81260 L1.00000 1.00000 Z"/></clipPath></defs></svg><div id="portfolio"><a class="skip" href="#main">Skip to content</a>
+.job .meta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.orgmark{width:54px;height:54px;object-fit:contain;background:white;padding:6px;border-radius:12px;box-shadow:0 0 0 1px #e6c27b55,0 5px 16px #0003}.orgmark.icon0{padding:0}.orgmark.bf{padding:2px}@media(max-width:760px){.job .meta{flex-direction:row;align-items:center;margin-bottom:6px}.orgmark{width:44px;height:44px}}.flag{display:inline-block;width:28px;height:auto;vertical-align:middle;margin-right:9px;border-radius:3px;box-shadow:0 0 0 1px #ffffff38}.lang-code .flag{width:21px;margin-right:6px}.lang-btn svg{display:none}.langs-extra{line-height:2}.lang-code{white-space:nowrap}</style>
+<style id="case-anim">
+/* Project cards: gold rule draws in, labels stamp in, tags appear one by one, then a slow light sweep repeats */
+#case-studies .card{position:relative;isolation:isolate}
+#case-studies .card::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;background:linear-gradient(90deg,#e9c47c,#ffe4a8 50%,#e9c47c);transform:scaleX(0);transform-origin:left;z-index:2}
+#case-studies .card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,228,168,.10) 48%,rgba(255,228,168,.18) 50%,rgba(255,228,168,.10) 52%,transparent 65%);transform:translateX(-120%);pointer-events:none;z-index:1}
+#case-studies .card .badge,#case-studies .card .tags li,#case-studies .card h3{opacity:0}
+#case-studies .card.lit::before{animation:caseRule .9s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .15s) forwards}
+#case-studies .card.lit::after{animation:caseSweep 1.6s ease-in-out calc(var(--d,0s) + .9s) 1 forwards,caseSweep 1.8s ease-in-out calc(var(--d,0s) + 6s) infinite}
+#case-studies .card.lit h3{animation:caseUp .6s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .35s) forwards}
+#case-studies .card.lit .badge{animation:caseStamp .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .2s + var(--b,0) * .12s) forwards}
+#case-studies .card.lit .tags li{animation:caseUp .45s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .6s + var(--i,0) * .09s) forwards}
+#case-studies .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+@media (hover:hover){#case-studies .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(233,196,124,.35)}}
+#case-studies .card.lit .badge.b-pro{animation-name:caseStamp,casePulse;animation-duration:.5s,3.2s;animation-delay:calc(var(--d,0s) + .2s),calc(var(--d,0s) + 2.2s);animation-iteration-count:1,infinite;animation-fill-mode:forwards,none;animation-timing-function:cubic-bezier(.3,1.6,.5,1),ease-in-out}
+@keyframes caseRule{to{transform:scaleX(1)}}
+@keyframes caseSweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes caseUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes caseStamp{0%{opacity:0;transform:scale(1.7) rotate(-4deg)}70%{opacity:1;transform:scale(.94) rotate(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes casePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(233,196,124,0)}50%{opacity:1;box-shadow:0 0 0 4px rgba(233,196,124,.18)}}
+.still #case-studies .card .badge,.still #case-studies .card .tags li,.still #case-studies .card h3,
+#case-studies .card.done .badge,#case-studies .card.done .tags li,#case-studies .card.done h3{opacity:1}
+.still #case-studies .card::before{transform:none}
+</style>
+</head><body><svg style="position:absolute;width:0;height:0;margin:0" aria-hidden="true"><defs><clipPath id="portrait" clipPathUnits="objectBoundingBox"><path d="M0.06140 1.00000 Q0.06619 0.97608 0.08214 0.94338 Q0.08772 0.91946 0.09968 0.91148 L0.09809 0.88517 L0.10925 0.86922 L0.10686 0.85885 L0.11324 0.84290 L0.10925 0.83493 L0.11722 0.80064 L0.11643 0.78947 L0.13238 0.72967 L0.14035 0.70255 L0.14833 0.68979 L0.14753 0.67384 L0.16029 0.64115 Q0.18022 0.60287 0.19936 0.59729 L0.24402 0.58293 L0.29825 0.56140 L0.37480 0.52233 L0.38596 0.50239 L0.38836 0.47528 Q0.36124 0.46810 0.35327 0.44657 L0.32695 0.38357 L0.31340 0.33014 L0.31100 0.29825 Q0.29107 0.28549 0.29107 0.24322 Q0.29187 0.21611 0.31978 0.21292 Q0.33573 0.13477 0.37799 0.09968 Q0.42663 0.04545 0.50638 0.04147 Q0.59649 0.04466 0.62759 0.12679 Q0.64354 0.16667 0.63397 0.24402 Q0.65550 0.23923 0.65710 0.27911 Q0.64912 0.31180 0.62919 0.34928 L0.61962 0.35566 L0.61483 0.41547 L0.62520 0.43700 Q0.63557 0.43541 0.64434 0.45215 L0.69059 0.50159 L0.83493 0.56220 L0.93939 0.60606 Q0.96252 0.62998 0.96810 0.71212 L0.97608 0.72648 L0.97767 0.74960 L0.99442 0.79346 L1.00000 0.81260 L1.00000 1.00000 Z"/></clipPath></defs></svg><div id="portfolio"><a class="skip" href="#main">Skip to content</a>
 
 <div id="prog" aria-hidden="true"></div>
 
@@ -3246,4 +3270,32 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=q('#menu
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();scrollUpdate()},{passive:true});
 setup();requestAnimationFrame(tick);
 })();
-</script></body></html>
+</script>
+<script id="case-anim-js">
+(() => {
+  // Animate the project cards when they come into view; re-attach after a language switch re-renders the page.
+  const root = document.getElementById('portfolio') || document.body;
+  let io = null;
+  const bind = () => {
+    io?.disconnect();
+    const cards = [...document.querySelectorAll('#case-studies .card')];
+    if (!cards.length) return;
+    if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('lit', 'done')); return; }
+    cards.forEach((c, n) => {
+      c.style.setProperty('--d', ((n % 3) * 0.14) + 's');
+      c.querySelectorAll('.tags li').forEach((li, i) => li.style.setProperty('--i', i));
+      c.querySelectorAll('.badge').forEach((b, i) => b.style.setProperty('--b', i));
+    });
+    io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('lit'); io.unobserve(e.target);
+      setTimeout(() => e.target.classList.add('done'), 2600);
+    }), { threshold: 0.18 });
+    cards.forEach(c => io.observe(c));
+  };
+  bind();
+  new MutationObserver(() => queueMicrotask(bind))
+    .observe(root, { childList: true });
+})();
+</script>
+</body></html>
