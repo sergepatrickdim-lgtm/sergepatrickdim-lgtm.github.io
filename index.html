@@ -455,6 +455,8 @@ footer{border-color:#dcb77155}.contact{padding-bottom:72px}dialog#lb{border:1px 
 .still #case-studies .card .badge,.still #case-studies .card .tags li,.still #case-studies .card h3,
 #case-studies .card.done .badge,#case-studies .card.done .tags li,#case-studies .card.done h3{opacity:1}
 .still #case-studies .card::before{transform:none}
+/* Phones: one card per row (a later 2-column rule was overriding it) */
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
 </style>
 </head><body><svg style="position:absolute;width:0;height:0;margin:0" aria-hidden="true"><defs><clipPath id="portrait" clipPathUnits="objectBoundingBox"><path d="M0.06140 1.00000 Q0.06619 0.97608 0.08214 0.94338 Q0.08772 0.91946 0.09968 0.91148 L0.09809 0.88517 L0.10925 0.86922 L0.10686 0.85885 L0.11324 0.84290 L0.10925 0.83493 L0.11722 0.80064 L0.11643 0.78947 L0.13238 0.72967 L0.14035 0.70255 L0.14833 0.68979 L0.14753 0.67384 L0.16029 0.64115 Q0.18022 0.60287 0.19936 0.59729 L0.24402 0.58293 L0.29825 0.56140 L0.37480 0.52233 L0.38596 0.50239 L0.38836 0.47528 Q0.36124 0.46810 0.35327 0.44657 L0.32695 0.38357 L0.31340 0.33014 L0.31100 0.29825 Q0.29107 0.28549 0.29107 0.24322 Q0.29187 0.21611 0.31978 0.21292 Q0.33573 0.13477 0.37799 0.09968 Q0.42663 0.04545 0.50638 0.04147 Q0.59649 0.04466 0.62759 0.12679 Q0.64354 0.16667 0.63397 0.24402 Q0.65550 0.23923 0.65710 0.27911 Q0.64912 0.31180 0.62919 0.34928 L0.61962 0.35566 L0.61483 0.41547 L0.62520 0.43700 Q0.63557 0.43541 0.64434 0.45215 L0.69059 0.50159 L0.83493 0.56220 L0.93939 0.60606 Q0.96252 0.62998 0.96810 0.71212 L0.97608 0.72648 L0.97767 0.74960 L0.99442 0.79346 L1.00000 0.81260 L1.00000 1.00000 Z"/></clipPath></defs></svg><div id="portfolio"><a class="skip" href="#main">Skip to content</a>
 
@@ -3271,6 +3273,155 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=q('#menu
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();scrollUpdate()},{passive:true});
 setup();requestAnimationFrame(tick);
 })();
+</script>
+<script id="case-prev-js">
+(() => {
+  // Animated schematic previews for the 7 project cards (same order in every language).
+  const G = '#e9c47c', GL = '#ffe4a8', INK = '#d5ddef', SL = '#8fa2c4', LN = '#9eb4dc55', OK = '#7FD1B4', BAD = '#eaa8a0', BOX = '#0f2547';
+  const T = (x, y, s, t, c = INK, a = 'middle', w = 500) => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
+  const R = (x, y, w, h, c = LN, f = BOX, r = 5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}"/>`;
+  const dot = (path, dur, begin, c = GL, r = 2.6) => `<circle r="${r}" fill="${c}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${path}"/></circle>`;
+  const wrap = body => `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" role="img">${body}</svg>`;
+
+  const P = [];
+
+  // 0 — GDPR log retention: pipeline + retention bars that empty and refill
+  P[0] = wrap(
+    R(14, 18, 62, 26) + T(45, 35, 9, 'Filebeat') +
+    R(129, 18, 62, 26, G) + T(160, 35, 9, 'ELK · ILM', GL) +
+    R(244, 18, 62, 26) + T(275, 35, 9, 'AWS S3') +
+    `<path d="M76 31H129M191 31H244" stroke="${LN}" stroke-dasharray="3 3"/>` +
+    dot('M76 31H129', 1.6, 0) + dot('M76 31H129', 1.6, .8) + dot('M191 31H244', 1.6, .4) +
+    [['Auth', 90], ['App', 30], ['APM', 14], ['Backup', 90], ['SBOM', 365]].map(([n, d], i) => {
+      const y = 64 + i * 21, w = Math.max(14, Math.round(190 * d / 365));
+      return T(58, y + 9, 8.5, n, SL, 'end') +
+        `<rect x="66" y="${y}" width="190" height="11" rx="3" fill="#ffffff0d"/>` +
+        `<rect x="66" y="${y}" width="${w}" height="11" rx="3" fill="${i % 2 ? G : GL}" opacity=".85">` +
+        `<animate attributeName="width" values="${w};0;0;${w};${w}" keyTimes="0;.45;.55;.8;1" dur="7s" begin="${i * .35}s" repeatCount="indefinite"/></rect>` +
+        T(296, y + 9, 8.5, d + ' d', INK, 'end', 650);
+    }).join('')
+  );
+
+  // 1 — Gitleaks: commits go through pre-commit then CI; the one carrying a secret is stopped
+  P[1] = wrap(
+    R(14, 60, 70, 60) + T(49, 82, 9, 'Developer') + T(49, 98, 8, 'git commit', SL) +
+    R(124, 50, 72, 80, G) + T(160, 72, 9, 'pre-commit', GL) + T(160, 86, 8, 'Gitleaks', SL) +
+    R(236, 50, 72, 80, G) + T(272, 72, 9, 'GitHub CI', GL) + T(272, 86, 8, '--redact', SL) +
+    `<path d="M84 90H124M196 90H236" stroke="${LN}" stroke-dasharray="3 3"/>` +
+    dot('M84 90H124M196 90H236', 3, 0, OK) + dot('M84 90H124M196 90H236', 3, 1.5, OK) +
+    `<g><circle r="3.4" fill="${BAD}"><animateMotion dur="3s" begin=".75s" repeatCount="indefinite" path="M84 90H122" keyTimes="0;.45;1" keyPoints="0;1;1" calcMode="linear"/>` +
+    `<animate attributeName="opacity" values="1;1;0" keyTimes="0;.7;1" dur="3s" begin=".75s" repeatCount="indefinite"/></circle></g>` +
+    `<g opacity="0">${T(160, 112, 8.5, '⛔ secret blocked', BAD, 'middle', 650)}` +
+    `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.35;.85;1" dur="3s" begin=".75s" repeatCount="indefinite"/></g>` +
+    T(160, 152, 8.5, 'Layer 1: local prevention   ·   Layer 2: CI detection', SL) +
+    `<path d="M160 24l14 6v10c0 8-6 13-14 16-8-3-14-8-14-16V30z" fill="none" stroke="${G}" transform="translate(0 -8) scale(1)"/>` +
+    T(160, 36, 9, '🔑', GL)
+  );
+
+  // 2 — PgBouncer: services pool their connections through PgBouncer to PostgreSQL
+  P[2] = wrap(
+    ['Service A', 'Service B', 'Service C'].map((n, i) => R(12, 30 + i * 44, 70, 28) + T(47, 48 + i * 44, 8.5, n)).join('') +
+    R(126, 62, 72, 56, G) + T(162, 86, 9.5, 'PgBouncer', GL, 'middle', 650) + T(162, 101, 8, 'pool', SL) +
+    `<ellipse cx="274" cy="68" rx="30" ry="8" fill="${BOX}" stroke="${LN}"/><path d="M244 68v44c0 5 13 8 30 8s30-3 30-8V68" fill="${BOX}" stroke="${LN}"/>` +
+    T(274, 96, 8.5, 'PostgreSQL') +
+    [44, 88, 132].map((y, i) => `<path d="M82 ${y}C104 ${y} 104 90 126 90" fill="none" stroke="${LN}"/>` + dot(`M82 ${y}C104 ${y} 104 90 126 90`, 1.8, i * .5)).join('') +
+    `<path d="M198 90H244" stroke="${G}" stroke-width="1.4"/>` + dot('M198 90H244', 1.2, 0, G) +
+    `<g transform="translate(206 130)">${R(0, 0, 92, 20, G, '#0b1c39', 10)}${T(46, 13.5, 8, '🔒 SCRAM-SHA-256', GL)}` +
+    `<animate attributeName="opacity" values=".55;1;.55" dur="2.4s" repeatCount="indefinite"/></g>` +
+    T(162, 150, 8, 'Ansible · AWS SSM', SL)
+  );
+
+  // 3 — Network & OT: router splits household and OT VLANs; remote link to Germany
+  P[3] = wrap(
+    R(124, 66, 72, 34, G) + T(160, 82, 9, 'MikroTik', GL, 'middle', 650) + T(160, 94, 7.5, 'router', SL) +
+    `<rect x="14" y="20" width="96" height="140" rx="7" fill="#ffffff06" stroke="${LN}" stroke-dasharray="4 3"/>` + T(62, 34, 8.5, 'VLAN · Home', SL) +
+    ['📱 Phones', '💻 Laptops', '📺 TV'].map((n, i) => T(62, 62 + i * 30, 8.5, n)).join('') +
+    `<rect x="210" y="20" width="96" height="140" rx="7" fill="#e9c47c0a" stroke="${G}" stroke-dasharray="4 3"/>` + T(258, 34, 8.5, 'VLAN · OT', GL) +
+    ['☀ Inverter', '🔋 Batteries', '📈 Telemetry'].map((n, i) => T(258, 62 + i * 30, 8.5, n)).join('') +
+    `<path d="M124 83H110M196 83H210" stroke="${LN}"/>` +
+    `<path d="M117 72v22" stroke="${BAD}" stroke-width="2"><animate attributeName="opacity" values=".3;1;.3" dur="1.6s" repeatCount="indefinite"/></path>` +
+    dot('M258 120V140H160V100', 2.4, 0, G) +
+    `<path d="M160 66V30" stroke="${G}" stroke-dasharray="3 3"><animate attributeName="stroke-dashoffset" from="12" to="0" dur=".8s" repeatCount="indefinite"/></path>` +
+    `<g transform="translate(132 8)">${R(0, 0, 56, 18, G, '#0b1c39', 9)}${T(28, 12.5, 8, 'Remote · DE', GL)}</g>`
+  );
+
+  // 4 — ISMS: 5×5 risk matrix; a risk moves from high to acceptable after treatment
+  const cells = [];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    const s = (4 - r) + c, col = s >= 6 ? '#c9605a' : s >= 4 ? '#d8a24c' : s >= 2 ? '#b9b35a' : '#4f9c82';
+    cells.push(`<rect x="${40 + c * 22}" y="${22 + r * 22}" width="20" height="20" rx="3" fill="${col}" opacity=".55"/>`);
+  }
+  P[4] = wrap(
+    cells.join('') + T(95, 146, 8, 'Likelihood →', SL) +
+    `<text x="28" y="77" font-size="8" fill="${SL}" text-anchor="middle" transform="rotate(-90 28 77)">Impact →</text>` +
+    `<circle r="6" fill="none" stroke="${GL}" stroke-width="2"><animateMotion dur="5s" repeatCount="indefinite" path="M128 32L128 32L84 76L62 120L62 120" keyTimes="0;.15;.5;.8;1" keyPoints="0;0;.5;1;1" calcMode="linear"/></circle>` +
+    ['ISO 27001:2022', 'GDPR · DPIA', 'NIS2', 'DORA'].map((n, i) =>
+      `<g transform="translate(176 ${24 + i * 28})">${R(0, 0, 128, 20, G, '#0b1c39', 10)}${T(64, 13.5, 8.5, n, GL)}` +
+      `<animate attributeName="opacity" values=".35;1;1;.35" keyTimes="0;.15;.6;1" dur="5s" begin="${i * .6}s" repeatCount="indefinite"/></g>`).join('') +
+    T(240, 150, 8, 'Gap analysis → treatment', SL)
+  );
+
+  // 5 — Capstone: STRIDE threats checked one by one against the architecture; NIST CSF bar
+  P[5] = wrap(
+    R(122, 22, 76, 26, G) + T(160, 39, 9, 'pfSense', GL, 'middle', 650) +
+    ['LAN', 'DMZ', 'Mgmt'].map((n, i) => R(54 + i * 76, 74, 60, 24) + T(84 + i * 76, 90, 8.5, 'VLAN ' + n)).join('') +
+    `<path d="M160 48V62M84 62H236M84 62V74M160 62V74M236 62V74" stroke="${LN}" fill="none"/>` +
+    'STRIDE'.split('').map((l, i) =>
+      `<g transform="translate(${70 + i * 32} 108)"><circle cx="9" cy="9" r="9" fill="#0b1c39" stroke="${G}"/>${T(9, 12.5, 9, l, GL, 'middle', 700)}` +
+      `<animate attributeName="opacity" values=".25;.25;1;1" keyTimes="0;${(i / 7).toFixed(2)};${((i + 1) / 7).toFixed(2)};1" dur="6s" repeatCount="indefinite"/></g>`).join('') +
+    ['Identify', 'Protect', 'Detect', 'Respond', 'Recover'].map((n, i) =>
+      `<rect x="${22 + i * 56}" y="140" width="52" height="16" rx="3" fill="${G}" opacity=".18"><animate attributeName="opacity" values=".18;.18;.8;.8" keyTimes="0;${(i / 6).toFixed(2)};${((i + 1) / 6).toFixed(2)};1" dur="6s" repeatCount="indefinite"/></rect>` +
+      T(48 + i * 56, 151, 7.5, n, INK)).join('') +
+    T(160, 172, 7.5, 'NIST CSF · CIS v8', SL)
+  );
+
+  // 6 — LexSOC lab: Kali sends traffic, the ELK SIEM picks it up and raises an alert
+  const vm = (x, y, n, c = LN) => R(x, y, 74, 40, c) + `<rect x="${x}" y="${y}" width="74" height="10" rx="5" fill="#ffffff10"/>` +
+    `<circle cx="${x + 6}" cy="${y + 5}" r="1.6" fill="${BAD}"/><circle cx="${x + 11}" cy="${y + 5}" r="1.6" fill="${G}"/><circle cx="${x + 16}" cy="${y + 5}" r="1.6" fill="${OK}"/>` + T(x + 37, y + 28, 8.5, n);
+  P[6] = wrap(
+    vm(14, 16, 'Kali Linux') + vm(123, 16, 'pfSense', G) + vm(232, 16, 'Windows 11') +
+    vm(14, 112, 'Debian') +
+    R(112, 76, 96, 80, G) + T(160, 90, 9, 'Ubuntu · SIEM', GL, 'middle', 650) + T(160, 102, 8, 'ELK', SL) +
+    [0, 1, 2, 3, 4, 5].map(i => `<rect x="${124 + i * 12}" y="134" width="8" height="10" fill="${i === 4 ? BAD : G}" opacity=".8">` +
+      `<animate attributeName="height" values="4;${i === 4 ? 30 : 8 + (i * 5) % 14};4" dur="${2 + i * .3}s" repeatCount="indefinite"/>` +
+      `<animate attributeName="y" values="140;${144 - (i === 4 ? 30 : 8 + (i * 5) % 14)};140" dur="${2 + i * .3}s" repeatCount="indefinite"/></rect>`).join('') +
+    `<path d="M88 36H123M197 36H232" stroke="${LN}" stroke-dasharray="3 3"/>` +
+    dot('M88 36H123M197 36H232', 2.2, 0, BAD) +
+    `<path d="M269 56V70H208M51 112V100H112" stroke="${LN}" fill="none"/>` +
+    dot('M269 56V70H208', 1.6, .6, OK) + dot('M51 112V100H112', 1.6, 0, OK) +
+    `<g>${T(160, 120, 8.5, '⚠ alert', BAD, 'middle', 700)}<animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"/></g>` +
+    T(160, 172, 7.5, 'VirtualBox · 5 VMs', SL)
+  );
+
+  const css = document.createElement('style');
+  css.textContent = '#case-studies .case-prev{aspect-ratio:16/9;margin:16px 16px 0;border:1px solid #d8b97940;border-radius:8px;background:radial-gradient(120% 90% at 50% 0%,#12305e 0%,#0b1c39 60%);overflow:hidden}' +
+    '#case-studies .case-prev svg{display:block;width:100%;height:100%}' +
+    '#case-studies .card:hover .case-prev{border-color:#e4c378}';
+  document.head.appendChild(css);
+
+  let io;
+  const add = () => {
+    const cards = document.querySelectorAll('#case-studies .card');
+    cards.forEach((c, i) => {
+      if (!P[i] || c.querySelector('.case-prev')) return;
+      const d = document.createElement('div');
+      d.className = 'case-prev'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = P[i];
+      c.insertBefore(d, c.firstElementChild);
+    });
+    // Run the animations only while a preview is on screen
+    io?.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver(es => es.forEach(e => {
+      const s = e.target.querySelector('svg'); if (!s?.pauseAnimations) return;
+      e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations();
+    }));
+    document.querySelectorAll('#case-studies .case-prev').forEach(p => io.observe(p));
+  };
+  add();
+  new MutationObserver(() => { if ([...document.querySelectorAll('#case-studies .card')].some(c => !c.querySelector('.case-prev'))) add(); })
+    .observe(document.body, { childList: true, subtree: true });
+})();
+
 </script>
 <script id="case-anim-js">
 (() => {
