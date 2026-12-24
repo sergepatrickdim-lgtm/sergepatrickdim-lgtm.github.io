@@ -439,7 +439,7 @@ footer{border-color:#dcb77155}.contact{padding-bottom:72px}dialog#lb{border:1px 
 #case-studies .card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,228,168,.10) 48%,rgba(255,228,168,.18) 50%,rgba(255,228,168,.10) 52%,transparent 65%);transform:translateX(-120%);pointer-events:none;z-index:1}
 #case-studies .card .badge,#case-studies .card .tags li,#case-studies .card h3{opacity:0}
 #case-studies .card.lit::before{animation:caseRule .9s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .15s) forwards}
-#case-studies .card.lit::after{animation:caseSweep 1.6s ease-in-out calc(var(--d,0s) + .9s) 1 forwards,caseSweep 1.8s ease-in-out calc(var(--d,0s) + 6s) infinite}
+#case-studies .card.lit::after{animation:caseSweep 1.6s ease-in-out calc(var(--d,0s) + .9s) 1 forwards,caseSweepLoop 8s ease-in-out calc(var(--d,0s) + 5s) infinite}
 #case-studies .card.lit h3{animation:caseUp .6s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .35s) forwards}
 #case-studies .card.lit .badge{animation:caseStamp .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .2s + var(--b,0) * .12s) forwards}
 #case-studies .card.lit .tags li{animation:caseUp .45s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) + .6s + var(--i,0) * .09s) forwards}
@@ -448,6 +448,7 @@ footer{border-color:#dcb77155}.contact{padding-bottom:72px}dialog#lb{border:1px 
 #case-studies .card.lit .badge.b-pro{animation-name:caseStamp,casePulse;animation-duration:.5s,3.2s;animation-delay:calc(var(--d,0s) + .2s),calc(var(--d,0s) + 2.2s);animation-iteration-count:1,infinite;animation-fill-mode:forwards,none;animation-timing-function:cubic-bezier(.3,1.6,.5,1),ease-in-out}
 @keyframes caseRule{to{transform:scaleX(1)}}
 @keyframes caseSweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes caseSweepLoop{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
 @keyframes caseUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes caseStamp{0%{opacity:0;transform:scale(1.7) rotate(-4deg)}70%{opacity:1;transform:scale(.94) rotate(0)}100%{opacity:1;transform:scale(1)}}
 @keyframes casePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(233,196,124,0)}50%{opacity:1;box-shadow:0 0 0 4px rgba(233,196,124,.18)}}
