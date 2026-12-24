@@ -3175,15 +3175,18 @@ function animateSections(){
  reveal=new IntersectionObserver(entries=>{
  for(const item of entries){
  if(!item.isIntersecting)continue;
- const el=item.target;reveal.unobserve(el);
+ const el=item.target;
+ if(!el.matches('.proof b'))reveal.unobserve(el);
  if(!running)continue;
  if(el.matches('.proof b')){
- const original=el.textContent,m=original.match(/^(\D*)(\d+)(.*)$/);
+ if(el.dataset.counting==='1')continue;
+ const original=el.dataset.final||(el.dataset.final=el.textContent),m=original.match(/^(\D*)(\d+)(.*)$/);
  if(!m)continue;
+ el.dataset.counting='1';
  const start=performance.now();
  function count(now){
- const f=Math.min(1,(now-start)/990);
- if(!running||f>=1||!el.isConnected){el.textContent=original;return}
+ const f=Math.min(1,(now-start)/2200);
+ if(!running||f>=1||!el.isConnected){el.textContent=original;el.dataset.counting='';return}
  el.textContent=m[1]+Math.round(Number(m[2])*(1-(1-f)**3))+m[3];requestAnimationFrame(count)}
  requestAnimationFrame(count);continue}
  const stagger=el.matches('.dline li,.card,.skill,.gal figure')?Array.from(el.parentNode.children).indexOf(el)%5:0;
