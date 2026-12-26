@@ -3296,14 +3296,25 @@ function setup(){animateSections();
 
  hydrate();initScene();scrollUpdate();
 }
+function renderLocale(){
+ document.documentElement.lang=locale;document.title=titles[locale];
+ if(locale==='en')root.innerHTML=english;else root.replaceChildren(document.getElementById('locale-'+locale).content.cloneNode(true));
+ setup();
+}
+// Pause/resume the SVG previews and icons; only those on screen restart
+function syncSvg(){
+ qa('.case-prev svg,.sk-ico svg').forEach(v=>{
+  if(!v.pauseAnimations)return;const b=v.getBoundingClientRect();
+  running&&b.bottom>0&&b.top<innerHeight?v.unpauseAnimations():v.pauseAnimations()
+ })
+}
 function switchLanguage(){
  const secs=qa('main section[id]');let at=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=100)at=s}
  const r=at.getBoundingClientRect(), fraction=Math.max(0,Math.min(1,(100-r.top)/Math.max(1,r.height))), where=at.id;
  const langBtnFocus=document.activeElement?.classList.contains('lang-btn');
  locale=order[(order.indexOf(locale)+1)%order.length];
- document.documentElement.lang=locale;document.title=titles[locale];
- if(locale==='en')root.innerHTML=english;else root.replaceChildren(document.getElementById('locale-'+locale).content.cloneNode(true));
- setup();
+ try{history.replaceState(null,'',(locale==='en'?location.pathname:'?lang='+locale)+location.hash)}catch(e){}
+ renderLocale();
  const target=document.getElementById(where);
  if(target)scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY+fraction*target.offsetHeight-100),behavior:'instant'});
  if(langBtnFocus)q('.lang-btn')?.focus({preventScroll:true});
@@ -3312,7 +3323,7 @@ function switchLanguage(){
 root.addEventListener('click',e=>{
  const lang=e.target.closest('.lang-btn');if(lang){e.preventDefault();switchLanguage();return}
  const menu=e.target.closest('.menu-btn');if(menu){const open=q('#menu').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));if(open)q('#menu a')?.focus();return}
- const motion=e.target.closest('.motion');if(motion){running=!running;root.classList.toggle("still",!running);if(!running)root.getAnimations({subtree:true}).forEach(a=>a.cancel());last=performance.now();labelMotion();if(!running){const f=q('.face');if(f)f.style.transform='scaleX(1)'}else draw(last);return}
+ const motion=e.target.closest('.motion');if(motion){running=!running;root.classList.toggle("still",!running);if(!running)root.getAnimations({subtree:true}).forEach(a=>a.cancel());last=performance.now();labelMotion();syncSvg();if(!running){const f=q('.face');if(f)f.style.transform='scaleX(1)'}else draw(last);return}
  const zoom=e.target.closest('.zoom');if(zoom){
   const lb=q('#lb'),img=lb.querySelector('img');img.src=assets[zoom.dataset.assetZoom]||zoom.querySelector('img').src;
   img.alt=zoom.querySelector('img').alt;lb.querySelector('p').textContent=zoom.dataset.cap||'';lb.showModal();return
@@ -3332,7 +3343,9 @@ root.addEventListener('pointermove',e=>{
 root.addEventListener('pointerout',e=>{const f=e.target.closest('.hero-art');if(f&&!f.contains(e.relatedTarget)){mx=my=0;const face=q('.face');if(face)face.style.transform='scaleX(1)'}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=q('#menu');if(menu?.classList.contains('open')){closeMenu();q('.menu-btn')?.focus()}}});
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();scrollUpdate()},{passive:true});
-setup();requestAnimationFrame(tick);
+const asked=new URLSearchParams(location.search).get('lang');
+if(asked!=='en'&&order.includes(asked)){locale=asked;renderLocale()}else setup();
+requestAnimationFrame(tick);
 })();
 </script>
 <script id="case-prev-js">
@@ -3474,7 +3487,7 @@ setup();requestAnimationFrame(tick);
     if (!('IntersectionObserver' in window)) return;
     io = new IntersectionObserver(es => es.forEach(e => {
       const s = e.target.querySelector('svg'); if (!s?.pauseAnimations) return;
-      e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations();
+      e.isIntersecting && !s.closest('.still') ? s.unpauseAnimations() : s.pauseAnimations();
     }));
     document.querySelectorAll('#case-studies .case-prev').forEach(p => io.observe(p));
   };
@@ -3576,7 +3589,7 @@ setup();requestAnimationFrame(tick);
     // Icons only animate while visible
     iconIO = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target.querySelector('svg'); if (!v?.pauseAnimations) return;
-      e.isIntersecting ? v.unpauseAnimations() : v.pauseAnimations();
+      e.isIntersecting && !v.closest('.still') ? v.unpauseAnimations() : v.pauseAnimations();
     }));
     skills.forEach(s => { io.observe(s); const ic = s.querySelector('.sk-ico'); ic && iconIO.observe(ic); });
   };

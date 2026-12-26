@@ -13,7 +13,7 @@ Master's Degree in International Law (with Honours), 3,000-hour AZAV-certified S
 - One static page (`index.html`), plain HTML/CSS/JS, no build step, hosted on GitHub Pages.
 - Fonts: IBM Plex Serif, IBM Plex Sans, IBM Plex Mono.
 - Images in `img/` and `certs/`. Diploma images show the front pages only, with document numbers hidden.
-- Respects the system "reduce motion" setting; keyboard-accessible navigation and document previews.
+- Animations start automatically and can be stopped with the on-page pause button; keyboard-accessible navigation and document previews.
 
 ## Content rule
 
