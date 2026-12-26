@@ -472,6 +472,14 @@ footer{border-color:#dcb77155}.contact{padding-bottom:72px}dialog#lb{border:1px 
 .gal{grid-template-columns:repeat(4,1fr)}
 .gal figure:last-child:nth-child(4n+1){grid-column:2/4;justify-self:center;width:calc(50% - 7px)}
 @media (max-width:640px){.gal{grid-template-columns:repeat(2,1fr)}.gal figure:last-child:nth-child(4n+1){grid-column:auto;width:auto}.gal figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}}
+/* Hero portrait: slides in with a gold glow, then floats gently */
+@keyframes faceIn{0%{opacity:0;translate:24% 3%;scale:.93;filter:drop-shadow(1px 0 7px #528bde) blur(8px) brightness(.55)}
+55%{opacity:1;filter:drop-shadow(0 0 26px #e8c984cc) blur(0) brightness(1.08)}
+100%{opacity:1;translate:0 0;scale:1;filter:drop-shadow(1px 0 7px #528bde)}}
+@keyframes faceFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.face{animation:faceIn 1.5s cubic-bezier(.16,.84,.24,1) .25s both,faceFloat 7s ease-in-out 1.75s infinite}
+.still .face{animation:faceIn 1.5s cubic-bezier(.16,.84,.24,1) .25s both}
+@media (prefers-reduced-motion:reduce){.face{animation:none}}
 /* Phones: one card per row (a later 2-column rule was overriding it) */
 @media (max-width:640px){.cards{grid-template-columns:1fr}}
 </style>
