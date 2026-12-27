@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 800 450">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#153461"/><stop offset="1" stop-color="#040d20"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#e9c47c" stop-opacity=".24"/><stop offset="1" stop-color="#e9c47c" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe4a8"/><stop offset=".48" stop-color="#e6bf78"/><stop offset="1" stop-color="#a66e31"/></linearGradient>
+<linearGradient id="panel" x2="1" y2="1"><stop stop-color="#234674"/><stop offset="1" stop-color="#10233e"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#88a8da" stroke-opacity=".09"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+<ellipse cx="432" cy="199" rx="340" ry="240" fill="url(#glow)"/>
+<path d="M24 24h48M24 24v48M776 24h-48M776 24v48M24 426h48M24 426v-48M776 426h-48M776 426v-48" stroke="#e9c47c" stroke-opacity=".67" stroke-width="2" fill="none"/>
+<g fill="none" stroke="#8baadc" stroke-opacity=".20"><ellipse cx="400" cy="230" rx="290" ry="145"/><ellipse cx="400" cy="230" rx="322" ry="173" stroke-dasharray="4 10"/></g>
+
+<g transform="translate(170 41)">
+<!-- stylized classical legislative building, not a particular parliament -->
+<path d="M230 0L42 75h376z" fill="#24476c" stroke="#e9c47c" stroke-width="4" stroke-linejoin="round"/><path d="M230 17L93 65h274z" fill="#142b4c" stroke="#8ba8d1" stroke-width="1.5"/>
+<circle cx="230" cy="46" r="12" fill="url(#gold)"/>
+<rect x="48" y="75" width="364" height="18" rx="3" fill="url(#gold)"/>
+<g fill="url(#panel)" stroke="#dcb779" stroke-width="2.5">
+<rect x="76" y="93" width="35" height="130" rx="3"/><rect x="143" y="93" width="35" height="130" rx="3"/><rect x="210" y="93" width="40" height="130" rx="3"/><rect x="282" y="93" width="35" height="130" rx="3"/><rect x="349" y="93" width="35" height="130" rx="3"/></g>
+<path d="M48 223h364v16H48zM25 239h410v14H25zM5 253h450v15H5z" fill="#1c3c62" stroke="#e9c47c" stroke-width="2"/>
+</g>
+<!-- semicircular chamber -->
+<g transform="translate(400 276)" fill="none" stroke="#e9c47c">
+<path d="M-225 0A225 110 0 0 0 225 0M-175 0A175 77 0 0 0 175 0M-125 0A125 44 0 0 0 125 0" stroke-opacity=".55" stroke-width="3"/>
+<g stroke="#7798c3" stroke-width="8" stroke-linecap="round"><path d="M-210 23l10 12m25 21 15 11m36 17 19 7m35 9 23 3m42 3 22 0m43-3 23-3m35-9 19-7m36-17 15-11m25-21 10-12"/><path d="M-155 20l10 9m26 20 17 6m35 11 22 4m34 1 22 0m34-1 22-4m35-11 17-6m26-20 10-9"/></g></g>
+<g transform="translate(622 50)"><rect width="124" height="48" rx="9" fill="#0c203e" stroke="#e9c47c"/><text x="62" y="32" fill="#ffdf9a" font-family="Georgia,serif" font-size="26" text-anchor="middle">2020</text></g>
+
+</svg>
